@@ -1,0 +1,13 @@
+folio,id_cliente,direccion,garrafones,observacion_del_caso
+PX-001,H001,,2,Hogar con una sola dirección: ruta R1
+PX-002,H003,Oficina,3,Cliente con 2 direcciones: elige Oficina (Obispado R1)
+PX-003,H003,,1,Sin dirección: usa la principal (Del Valle R3)
+PX-004,H004,,2,Varias direcciones sin principal: EXCEPCIÓN
+PX-005,T001,,10,Tienda con factura vencida: CONTRA_ENTREGA
+PX-006,T002,Sucursal Contry,12,Tienda al corriente con 2 direcciones: CREDITO ruta R3
+PX-007,T003,,8,Tienda que debe 6 envases: CONTRA_ENTREGA
+PX-008,T004,,15,Tienda al corriente: CREDITO ruta R6
+PX-009,T005,,4,Colonia sin ruta: EXCEPCIÓN
+PX-010,X999,,3,Cliente inexistente: EXCEPCIÓN
+PX-011,H002,,cero,Cantidad inválida: EXCEPCIÓN
+PX-001,H001,,2,Folio repetido: DUPLICADO

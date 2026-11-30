@@ -1,0 +1,25 @@
+# gestion-proyecto-1 · Purificadora de agua
+
+**Consultora:** Garza Consultores en Automatización
+**Cliente:** Purificadora Agua Clara del Norte (ficticia), con reparto a domicilio y a tiendas
+**Responsable:** Jehyson Martinez Jimenez (proyecto individual: líder y control)
+**Video de los 3 procesos:** _[liga pendiente]_
+
+## Los 3 procesos encadenados
+1. **Pedidos:** cada pedido que llega por correo o formulario se registra y se asigna a la ruta del día siguiente según la colonia.
+2. **Rutas y envases:** a las 19:00 cada repartidor recibe su ruta; al cierre se registran los garrafones devueltos por cliente.
+3. **Cobranza:** las tiendas pagan a 15 días, reciben estado de cuenta semanal y, con un pago vencido o envases adeudados, pasan a pago contra entrega.
+
+## Documentos
+| Misión | Archivo |
+|---|---|
+| 1. Acta e interesados | [1-acta.md](1-acta.md) |
+| 2. Alcance | 2-alcance.md |
+| 3. Cronograma y costos | 3-cronograma.md |
+| 4. Herramientas y arquitectura | 4-herramientas.md |
+| 5. Riesgos | 5-riesgos.md |
+| 6. Control y cambios | 6-control.md |
+| 7. Producto | [/flujo](flujo/) |
+| 8. Calidad y cierre | 8-cierre.md |
+
+Presupuesto de operación: ≤ $500 MXN al mes. Entrega: lunes 7 de diciembre de 2026, 7:00 a.m.

@@ -1,0 +1,7 @@
+id_repartidor,nombre,correo
+REP1,Juan Pérez,{{CORREO+rep1}}
+REP2,Luis Hernández,{{CORREO+rep2}}
+REP3,Martín Gómez,{{CORREO+rep3}}
+REP4,Óscar Ramírez,{{CORREO+rep4}}
+REP5,Raúl Torres,{{CORREO+rep5}}
+REP6,Pedro Salinas,{{CORREO+rep6}}

@@ -1,0 +1,13 @@
+id_direccion,id_cliente,alias,calle,colonia,cp,principal
+D001,H001,Casa,Hidalgo 120,Centro,64000,SI
+D002,H002,Casa,Ruiz Cortines 455,Anáhuac,66450,SI
+D003,H003,Casa,Río Nazas 300,Del Valle,66220,SI
+D004,H003,Oficina,Av. Constitución 900,Obispado,64060,NO
+D005,H004,Casa,Paseo de los Leones 2100,Cumbres,64610,NO
+D006,H004,Casa de mamá,Lerdo de Tejada 77,Talleres,64480,NO
+D007,T001,Tienda,Juárez 1500,Linda Vista,67130,SI
+D008,T002,Matriz,Av. Gonzalitos 600,Mitras Centro,64460,SI
+D009,T002,Sucursal Contry,Revolución 3400,Contry,64860,NO
+D010,T003,Tienda,Av. Vasconcelos 210,San Jerónimo,66260,SI
+D011,T004,Depósito,Av. Ruiz Cortines 4000,Moderna,64530,SI
+D012,T005,Cremería,Calle 5 de Mayo 33,Colonia Sin Ruta,64999,SI

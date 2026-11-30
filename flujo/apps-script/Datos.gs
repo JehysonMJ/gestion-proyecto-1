@@ -1,0 +1,81 @@
+/**
+ * Datos.gs — Acceso a la hoja de cálculo que funciona como base de datos.
+ */
+
+function prop_(clave) {
+  return PropertiesService.getScriptProperties().getProperty(clave);
+}
+
+function libro_() {
+  var id = prop_('ID_HOJA');
+  if (!id) throw new Error('Falta ejecutar instalar(): no hay ID_HOJA en las propiedades del script.');
+  return SpreadsheetApp.openById(id);
+}
+
+function hoja_(def) {
+  var sh = libro_().getSheetByName(def.nombre);
+  if (!sh) throw new Error('No existe la hoja ' + def.nombre);
+  return sh;
+}
+
+/** Lee una hoja como arreglo de objetos {encabezado: valor}. Las fechas salen como 'aaaa-mm-dd'. */
+function leer_(def) {
+  var sh = hoja_(def);
+  var n = sh.getLastRow();
+  if (n < 2) return [];
+  var valores = sh.getRange(2, 1, n - 1, def.enc.length).getValues();
+  return valores.map(function (fila) {
+    var o = {};
+    def.enc.forEach(function (h, i) {
+      var v = fila[i];
+      if (v instanceof Date) v = Utilities.formatDate(v, ZONA, 'yyyy-MM-dd');
+      o[h] = v;
+    });
+    return o;
+  });
+}
+
+/** Agrega filas (objetos) al final de la hoja respetando el orden de encabezados. */
+function agregar_(def, objetos) {
+  if (!objetos.length) return;
+  var sh = hoja_(def);
+  var filas = objetos.map(function (o) {
+    return def.enc.map(function (h) { return o[h] === undefined ? '' : o[h]; });
+  });
+  sh.getRange(sh.getLastRow() + 1, 1, filas.length, def.enc.length).setValues(filas);
+}
+
+/** Lee la hoja Config como objeto {CLAVE: valor}. */
+function config_() {
+  var cfg = {};
+  leer_(HOJAS.CONFIG).forEach(function (r) { cfg[String(r.clave).trim()] = String(r.valor).trim(); });
+  return cfg;
+}
+
+/**
+ * "Ahora" del flujo. En MODO=PRUEBA la fecha sale de FECHA_OPERACION para que la
+ * prueba de aceptación pueda simular cualquier día sin esperar al calendario real.
+ */
+function ahora_(cfg) {
+  var real = new Date();
+  var hoy = Utilities.formatDate(real, ZONA, 'yyyy-MM-dd');
+  var hora = Utilities.formatDate(real, ZONA, 'HH:mm');
+  if (String(cfg.MODO).toUpperCase() === 'PRUEBA' && /^\d{4}-\d{2}-\d{2}$/.test(cfg.FECHA_OPERACION)) {
+    hoy = cfg.FECHA_OPERACION;
+  }
+  return { hoy: hoy, hora: hora, marca: Utilities.formatDate(real, ZONA, 'yyyy-MM-dd HH:mm:ss') };
+}
+
+function bitacora_(proceso, evento, detalle) {
+  agregar_(HOJAS.BITACORA, [{
+    fecha: Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd HH:mm:ss'),
+    proceso: proceso, evento: evento, detalle: detalle || ''
+  }]);
+}
+
+function excepcion_(proceso, origen, clave, detalle) {
+  agregar_(HOJAS.EXCEPCIONES, [{
+    fecha: Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd HH:mm:ss'),
+    proceso: proceso, origen: origen, clave_origen: clave, detalle: detalle, atendida: 'NO'
+  }]);
+}

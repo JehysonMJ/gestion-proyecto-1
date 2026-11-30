@@ -1,0 +1,7 @@
+id_ruta,nombre,id_repartidor
+R1,Centro,REP1
+R2,Norte,REP2
+R3,Sur,REP3
+R4,Oriente,REP4
+R5,Poniente,REP5
+R6,Industrial,REP6
