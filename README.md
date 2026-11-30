@@ -1,3 +1,5 @@
+![Garza Consultores para Agua Clara del Norte](identidad/banner.png)
+
 # gestion-proyecto-1 · Purificadora de agua
 
 **Consultora:** Garza Consultores en Automatización
