@@ -2,9 +2,9 @@
 
 # gestion-proyecto-1 · Purificadora de agua
 
-**Consultora:** Garza Consultores en Automatización
-**Cliente:** Purificadora Agua Clara del Norte (ficticia), con reparto a domicilio y a tiendas
-**Responsable:** Jehyson Martinez Jimenez (proyecto individual: líder y control)
+**Consultora:** Garza Consultores en Automatización  
+**Cliente:** Purificadora Agua Clara del Norte (ficticia), con reparto a domicilio y a tiendas  
+**Responsable:** Jehyson Martinez Jimenez (proyecto individual: líder y control)  
 **Video de los 3 procesos:** _[liga pendiente]_
 
 ## Los 3 procesos encadenados
