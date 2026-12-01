@@ -16,12 +16,13 @@
 | Misión | Archivo |
 |---|---|
 | 1. Acta e interesados | [1-acta.md](1-acta.md) |
-| 2. Alcance | 2-alcance.md |
-| 3. Cronograma y costos | 3-cronograma.md |
-| 4. Herramientas y arquitectura | 4-herramientas.md |
+| 2. Alcance | [2-alcance.md](2-alcance.md) |
+| 3. Cronograma y costos | [3-cronograma.md](3-cronograma.md) |
+| 4. Herramientas y arquitectura | [4-herramientas.md](4-herramientas.md) |
 | 5. Riesgos | 5-riesgos.md |
 | 6. Control y cambios | 6-control.md |
 | 7. Producto | [/flujo](flujo/) |
 | 8. Calidad y cierre | 8-cierre.md |
+| Comercial: carta, propuesta y contrato | [comercial/](comercial/) |
 
 Presupuesto de operación: ≤ $500 MXN al mes. Entrega: lunes 7 de diciembre de 2026, 7:00 a.m.

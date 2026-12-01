@@ -66,10 +66,19 @@ function ahora_(cfg) {
   return { hoy: hoy, hora: hora, marca: Utilities.formatDate(real, ZONA, 'yyyy-MM-dd HH:mm:ss') };
 }
 
+/**
+ * Registra una ejecución. En MODO=PRUEBA antepone "[PRUEBA aaaa-mm-dd]" al detalle,
+ * para que nadie deje el flujo en modo prueba sin darse cuenta (decisión D4).
+ */
 function bitacora_(proceso, evento, detalle) {
+  var marca = '';
+  try {
+    var cfg = config_();
+    if (String(cfg.MODO).toUpperCase() === 'PRUEBA') marca = '[PRUEBA ' + (cfg.FECHA_OPERACION || 'sin fecha') + '] ';
+  } catch (e) { /* la hoja Config aún no existe (durante la instalación) */ }
   agregar_(HOJAS.BITACORA, [{
     fecha: Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd HH:mm:ss'),
-    proceso: proceso, evento: evento, detalle: detalle || ''
+    proceso: proceso, evento: evento, detalle: marca + (detalle || '')
   }]);
 }
 
