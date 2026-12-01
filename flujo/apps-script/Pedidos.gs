@@ -72,7 +72,9 @@ function revisarCarpeta() {
   archivos.forEach(function (f) {
     var nombre = f.getName().toLowerCase();
     if (!/\.csv$/.test(nombre)) return;
-    var filas = parsearCSV(f.getBlob().getDataAsString('UTF-8'));
+    var texto = f.getBlob().getDataAsString('UTF-8');
+    if (texto.indexOf('\uFFFD') >= 0) texto = f.getBlob().getDataAsString('Windows-1252'); // CSV de Excel en Windows
+    var filas = parsearCSV(texto);
     var cat = esCatalogo_(nombre);
     if (cat) {
       reemplazarHoja_(cat, filas);

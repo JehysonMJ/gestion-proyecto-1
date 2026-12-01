@@ -26,6 +26,7 @@ function instalar() {
     DriveApp.getFileById(libro.getId()).moveTo(raiz);
     props.setProperty('ID_HOJA', libro.getId());
   }
+  libro.setSpreadsheetTimeZone(ZONA); // fechas y horas en la zona del centro de México
   Object.keys(HOJAS).forEach(function (k) {
     var def = HOJAS[k];
     var sh = libro.getSheetByName(def.nombre) || libro.insertSheet(def.nombre);
@@ -37,6 +38,7 @@ function instalar() {
 
   // 3. Configuración y catálogos de muestra (se reemplazan subiendo CSV a /Entrada)
   var shCfg = libro.getSheetByName(HOJAS.CONFIG.nombre);
+  shCfg.getRange('B:B').setNumberFormat('@'); // texto: que "18:30" no se convierta en hora
   if (shCfg.getLastRow() < 2) {
     var base = correo.split('@');
     var filas = CONFIG_INICIAL.map(function (r) {

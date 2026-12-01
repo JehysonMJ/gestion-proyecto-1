@@ -24,11 +24,16 @@ function leer_(def) {
   var n = sh.getLastRow();
   if (n < 2) return [];
   var valores = sh.getRange(2, 1, n - 1, def.enc.length).getValues();
+  var zonaHoja = sh.getParent().getSpreadsheetTimeZone();
   return valores.map(function (fila) {
     var o = {};
     def.enc.forEach(function (h, i) {
       var v = fila[i];
-      if (v instanceof Date) v = Utilities.formatDate(v, ZONA, 'yyyy-MM-dd');
+      if (v instanceof Date) {
+        // Una hora sola ("18:30") la guarda Sheets como 30/12/1899 18:30.
+        v = v.getFullYear() < 1900 ? Utilities.formatDate(v, zonaHoja, 'HH:mm')
+                                   : Utilities.formatDate(v, ZONA, 'yyyy-MM-dd');
+      }
       o[h] = v;
     });
     return o;

@@ -65,5 +65,11 @@ verifica('Correo: extrae cliente, dirección y cantidad', c.id_cliente === 'T002
 // Colonia escrita distinto
 verifica('Colonia "col. del valle" encuentra la ruta de "Del Valle"', L.normalizarTexto('Col. DEL  Valle') === L.normalizarTexto('Del Valle'));
 
+// CSV como los guarda Excel en español: separado por ";" y con BOM al inicio
+const excel = L.parsearCSV('﻿id_cliente;direccion;garrafones\r\nT002;"Sucursal; Contry";12\r\n');
+verifica('CSV de Excel con ";" y BOM se lee igual', excel.length === 1 && excel[0].id_cliente === 'T002' && excel[0].direccion === 'Sucursal; Contry' && excel[0].garrafones === '12');
+const coma = L.parsearCSV('id_cliente,direccion,garrafones\nH003,"Casa; atrás",3\n');
+verifica('CSV con "," que trae ";" dentro de un campo sigue usando ","', coma.length === 1 && coma[0].direccion === 'Casa; atrás');
+
 console.log(`\n${n - fallas}/${n} pruebas pasan`);
 process.exit(fallas ? 1 : 0);

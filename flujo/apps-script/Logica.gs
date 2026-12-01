@@ -74,6 +74,9 @@ function interpretarCorreoPedido(cuerpo, remitente) {
 function parsearCSV(texto) {
   var filas = [], fila = [], campo = '', comillas = false;
   texto = String(texto).replace(/^﻿/, '');
+  // Excel en español guarda los CSV separados con ";". Se detecta con el encabezado.
+  var primera = texto.split(/\r?\n/)[0];
+  var sep = (primera.split(';').length > primera.split(',').length) ? ';' : ',';
   for (var i = 0; i < texto.length; i++) {
     var c = texto[i];
     if (comillas) {
@@ -81,7 +84,7 @@ function parsearCSV(texto) {
       else if (c === '"') comillas = false;
       else campo += c;
     } else if (c === '"') comillas = true;
-    else if (c === ',') { fila.push(campo); campo = ''; }
+    else if (c === sep) { fila.push(campo); campo = ''; }
     else if (c === '\n' || c === '\r') {
       if (c === '\r' && texto[i + 1] === '\n') i++;
       fila.push(campo); campo = '';

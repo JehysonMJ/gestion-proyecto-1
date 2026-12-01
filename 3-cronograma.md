@@ -35,7 +35,7 @@ Cada paquete de trabajo de la EDT ([`2-alcance.md`](2-alcance.md)) se estimó en
 | 1.7 | Cierre: indicadores, ROI, lecciones y acta | 3 | 4 | 6 | 4.17 | 0.50 | 7.2, 7.3, 1.6 |
 | **Total** | | 61 | **88** | 133 | **91.00** | σ total = 2.54 | |
 
-**Cómo se estimó:** los paquetes de código (3.x, 4.x, 5.x) se estimaron con lo que tardó el primero que se construyó: el Proceso 1 (3.4) tomó cerca de 6 horas con sus 16 pruebas. Los procesos 2 y 3 tienen menos reglas por paso, pero la conciliación (5.1) tiene tantos casos de error como la validación de pedidos, así que se le dio la misma estimación. Los paquetes de documentación se estimaron por el número de tablas y diagramas que pide cada misión.
+**Cómo se estimó:** los paquetes de código (3.x, 4.x, 5.x) se estimaron con lo que tardó el primero que se construyó: el Proceso 1 (3.4) tomó cerca de 6 horas con sus pruebas automáticas. Los procesos 2 y 3 tienen menos reglas por paso, pero la conciliación (5.1) tiene tantos casos de error como la validación de pedidos, así que se le dio la misma estimación. Los paquetes de documentación se estimaron por el número de tablas y diagramas que pide cada misión.
 
 ## 2. Dependencias y ruta crítica
 
