@@ -33,9 +33,11 @@ El cálculo es reproducible: `python herramientas/valor_ganado.py "Revisión 2"`
 | Fecha | VP (valor planeado) | VG (valor ganado) | CR (costo real) | SPI = VG / VP | CPI = VG / CR | Qué hacemos |
 |---|---:|---:|---:|---:|---:|---|
 | **Revisión 0** · 30 nov 2026 | $1,108.33 | $1,108.33 | $700.00 | 1.00 | 1.58 | El acta se cerró en 2 h contra 3.17 planeadas. Al corriente. Se mantiene el orden del cronograma |
-| **Revisión 1** · 2 dic 2026 | $9,858.33 | *(con horas reales)* | | | | |
+| **Revisión 1** · 2 dic 2026 | $9,858.33 | $9,858.33 | $4,900.00 | 1.00 | 2.01 | Al corriente (SPI 1.00) y gastando la mitad de lo planeado (CPI 2.01). El CPI tan alto indica que las estimaciones de los paquetes de planeación eran holgadas, no que el proyecto vaya a costar la mitad: el EAC de $15,830.77 no se usa todavía porque faltan los paquetes de código, que son los más inciertos. Se aplica la regla de R03: el tiempo ganado se usa en la ruta crítica (Procesos 2 y 3) |
 | **Revisión 2** · 4 dic 2026 | $18,929.17 | *(con horas reales)* | | | | |
 | **Entrega** · 7 dic 2026 | $31,850.00 | | | | | |
+
+**Detalle de la Revisión 1:** 7 paquetes cerrados (1.1, 1.2, 1.3, 1.4, 2.1, 2.2 y 3.1), con 2 horas reales cada uno: 14 h × $350 = $4,900. VG = 28.17 h × $350. Horas en [`herramientas/horas.csv`](herramientas/horas.csv); se calcula con `python herramientas/valor_ganado.py "Revisión 1" --csv herramientas/horas.csv`.
 
 **Detalle de la Revisión 0:** solo el issue 1.1 (Acta e interesados) estaba cerrado, con 2 horas reales. VG = 3.17 h × $350; CR = 2 h × $350.
 
