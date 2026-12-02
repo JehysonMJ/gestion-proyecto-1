@@ -28,10 +28,10 @@ flowchart TD
 
     %% ---------- PROCESO 2 ----------
     subgraph P2["Proceso 2 · Rutas y envases"]
-        T19([19:00 diario]) --> RUT[Agrupar pedidos de mañana<br/>por ruta]
+        T19([19:00 diario<br/>en MODO=PRUEBA: al registrar pedidos]) --> RUT[Agrupar pedidos de mañana<br/>por ruta]
         PED --> RUT
         RUT --> MAILR[/Correo a cada repartidor<br/>con su ruta y cobros contra entrega/]
-        T21([21:00 diario<br/>CSV de cierre en /Entrada]) --> CIE[Registrar entregados<br/>y devueltos por cliente]
+        T21([Al llegar cierre_fecha.csv a /Entrada<br/>ciclo de 10 min · revisión 21:00]) --> CIE[Registrar entregados<br/>y devueltos por cliente]
         CIE --> SAL[(SaldoEnvases<br/>prestados por cliente)]
     end
 

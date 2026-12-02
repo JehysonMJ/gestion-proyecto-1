@@ -93,3 +93,36 @@ function excepcion_(proceso, origen, clave, detalle) {
     proceso: proceso, origen: origen, clave_origen: clave, detalle: detalle, atendida: 'NO'
   }]);
 }
+
+/**
+ * Actualiza campos de filas existentes buscando por un campo clave.
+ * cambios = { valorClave: { campo: nuevoValor, ... } }. Escribe la hoja completa una sola vez.
+ */
+function actualizarPorId_(def, campoClave, cambios) {
+  var ids = Object.keys(cambios || {});
+  if (!ids.length) return 0;
+  var sh = hoja_(def);
+  var n = sh.getLastRow();
+  if (n < 2) return 0;
+  var rango = sh.getRange(2, 1, n - 1, def.enc.length);
+  var valores = rango.getValues();
+  var col = def.enc.indexOf(campoClave), hechos = 0;
+  valores.forEach(function (fila) {
+    var c = cambios[String(fila[col])];
+    if (!c) return;
+    Object.keys(c).forEach(function (campo) {
+      var i = def.enc.indexOf(campo);
+      if (i >= 0) fila[i] = c[campo];
+    });
+    hechos++;
+  });
+  rango.setValues(valores);
+  return hechos;
+}
+
+/** Reemplaza todas las filas de datos de una hoja (se usa para SaldoEnvases). */
+function escribirTodo_(def, objetos) {
+  var sh = hoja_(def);
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, def.enc.length).clearContent();
+  agregar_(def, objetos);
+}

@@ -1,0 +1,68 @@
+# Misión 5. Riesgos
+
+**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte
+**Versión:** 1.0 · 2 de diciembre de 2026 · Responsable de riesgos: Jehyson Martinez Jimenez
+
+## 1. Registro de riesgos
+
+Probabilidad (P) e impacto (I) del 1 al 5, calificados **antes** de aplicar la respuesta. La tabla está ordenada por exposición (P × I).
+
+| ID | Tipo | Riesgo | P (1-5) | I (1-5) | P × I | Señal de alerta | Respuesta | Responsable |
+|---|---|---|:---:|:---:|:---:|---|---|---|
+| **R01** | Calendario | La prueba de aceptación es el lunes a las **7:00 a.m.** y dura 15 min, pero las rutas salen a las 19:00, el cierre se procesa a las 21:00 y la cobranza a las 07:00: **la cadena no llega al final frente al docente** | 5 | 5 | **25** | En un ensayo, los pedidos se registran pero las rutas o los saldos no cambian en 15 minutos | **Evitar.** Decisión D7: cada proceso también corre en cuanto llegan sus datos. En `MODO=PRUEBA` las rutas salen apenas se registran los pedidos y el cierre se procesa al llegar su archivo | Jehyson |
+| **R02** | Datos | El docente trae CSV con **otro formato**: separados con `;`, guardados por Excel en Windows-1252, con columnas de otro nombre o fechas `dd/mm/aaaa` → todo se va a excepciones | 4 | 5 | **20** | La `Bitacora` dice "N con error" con N alto; `Excepciones` llena de "Cliente no encontrado" o "Cantidad inválida" | **Mitigar.** El lector ya acepta `,` o `;`, BOM y Windows-1252 (v0.4). Se publica el formato de cada archivo en `flujo/FORMATOS.md`. Las fechas se normalizan a `aaaa-mm-dd` antes de comparar (Proceso 3) | Jehyson |
+| **R03** | Calendario | Proyecto **individual**: 91 h esperadas en 8 días (≈ 11 h diarias) junto con otras materias. La ruta crítica (Procesos 2 y 3) se atrasa | 4 | 4 | **16** | SPI < 0.90 en la Revisión 2 o un paquete de la ruta crítica con más de 2 h sobre su estimación | **Mitigar.** Se trabaja primero la ruta crítica (4.1 → 4.2 → 5.2 → 5.3 → 6.1). Si hace falta, se recorta lo marcado como "Podría" (IA) y los reportes pasan a texto simple | Jehyson |
+| **R04** | Proveedor | Se agota la **cuota de 100 destinatarios al día** de Gmail gratuito por ensayos repetidos antes de la prueba (cada ensayo manda ≈ 6 rutas, 1 resumen, avisos y estados de cuenta) | 3 | 5 | **15** | En *Ejecuciones* aparece "Service invoked too many times for one day: email"; `MailApp.getRemainingDailyQuota()` < 30 | **Mitigar.** No se hacen ensayos completos el domingo ni el lunes antes de la prueba. Hay una segunda cuenta de Google con el flujo instalado como respaldo (su cuota es independiente) | Jehyson |
+| **R05** | Interesados | El cliente pide en la Revisión 2 un **cambio que choca con lo acordado** en el acta (por ejemplo, optimizar rutas) y obliga a rehacer los Procesos 2 y 3 | 5 | 3 | **15** | La petición del viernes toca reglas del conflicto (rutas, crédito o conciliación) | **Mitigar.** Nada se toca sin solicitud de cambio (`6-control.md`). Se usa la reserva de 7 h del cronograma. Si pide algo fuera del alcance, se propone para una segunda fase | Jehyson |
+| **R06** | Técnico | Google Sheets **convierte datos por su cuenta**: `18:30` → fecha de 1899, `01/12/2026` → fecha en otra zona, IDs como `001` → número `1`. Las comparaciones fallan sin dar error | 3 | 4 | **12** | Un pedido entra con fecha de entrega equivocada o un cliente "no se encuentra" aunque está en la hoja | **Mitigar.** La columna de valores de `Config` es texto, la hoja usa la zona del centro de México y las horas sueltas se leen como `HH:mm` (v0.4). Los IDs del caso empiezan con letra (`H001`, `T001`) | Jehyson |
+| **R07** | Técnico | Los disparadores por hora de Apps Script corren dentro de una ventana: la ruta de las 19:00 puede salir hasta **15 minutos tarde**, y el RF08 pide 19:00 ± 10 min | 4 | 3 | **12** | En la `Bitacora`, "Rutas enviadas" aparece después de las 19:10 | **Aceptar.** Es un límite de la plataforma. Se documenta y se propone al cliente cambiar el criterio a ± 15 min. Si no lo acepta, se adelanta el disparador a las 18:50 | Jehyson |
+| **R08** | Interesados | El jefe de reparto **no sube el cierre del día** o lo sube tarde → el saldo de envases queda viejo y la regla de crédito se aplica mal al día siguiente | 3 | 4 | **12** | A las 21:00 la `Bitacora` registra "Cierre incompleto" y aparece una excepción con los pedidos sin cierre | **Mitigar.** El disparador de las 21:00 avisa. Sin cierre, el saldo se conserva tal cual (nunca se inventa una entrega). Cuando el archivo llega tarde, el ciclo de 10 min lo procesa | Jehyson y jefe de reparto |
+| **R09** | Técnico | Dos ejecuciones al mismo tiempo (formulario y ciclo de 10 min) leen la misma hoja → **pedido o cierre registrado dos veces** o IDs repetidos | 2 | 4 | **8** | Dos filas con el mismo `id_pedido` o la misma `clave_origen` | **Evitar.** Candado de script (`LockService`) en cada escritura y clave de origen única por registro (decisión D3) | Jehyson |
+| **R10** | Proveedor | Los correos automáticos a los alias `+rep1`, `+t001`, etc. caen en **Spam** o Google marca el script como sospechoso → los interesados "no reciben" su reporte en el video o en la prueba | 2 | 4 | **8** | El correo no aparece en Recibidos pero sí en Spam o en Todos | **Mitigar.** Se crea un filtro de Gmail: "de: mí mismo → nunca enviar a Spam". Todos los correos usan texto simple, sin ligas ni archivos adjuntos | Jehyson |
+
+```mermaid
+quadrantChart
+    title Exposición de los riesgos (antes de la respuesta)
+    x-axis Impacto bajo --> Impacto alto
+    y-axis Probabilidad baja --> Probabilidad alta
+    quadrant-1 Atender ya
+    quadrant-2 Vigilar
+    quadrant-3 Aceptar
+    quadrant-4 Plan de contingencia
+    R01: [0.95, 0.95]
+    R02: [0.93, 0.75]
+    R03: [0.72, 0.72]
+    R04: [0.90, 0.52]
+    R05: [0.50, 0.92]
+    R06: [0.70, 0.50]
+    R07: [0.50, 0.70]
+    R08: [0.68, 0.48]
+    R09: [0.72, 0.28]
+    R10: [0.74, 0.25]
+```
+
+## 2. Respuesta de los 4 riesgos más altos
+
+| | R01 · Hora de la prueba (25) | R02 · Formato de los datos del docente (20) | R03 · Calendario individual (16) | R04 · Cuota de correo (15) |
+|---|---|---|---|---|
+| **Estrategia** | Evitar | Mitigar | Mitigar | Mitigar |
+| **Qué se hace** | Se cambia el diseño: los procesos se encadenan por llegada de datos (D7), no solo por horario. El ciclo de 10 min procesa en orden catálogos → pedidos → rutas (en modo prueba) → cierres | Lector tolerante (`,` o `;`, BOM, Windows-1252); formato publicado; fechas normalizadas; ensayo con un CSV guardado desde Excel en español | Orden fijo por ruta crítica; corte de alcance preparado (IA y reportes con formato quedan fuera si SPI < 0.9); registro diario de horas en el tablero | Sin ensayos completos el domingo y el lunes; segunda cuenta de respaldo con el flujo instalado; la `Bitacora` registra los correos enviados por corrida |
+| **Señal de alerta** | Ensayo de 15 min que no llega a "Cierre … aplicado" | "N con error" alto en el primer lote del docente | SPI < 0.90 en la Revisión 2 | Error de cuota en *Ejecuciones* |
+| **Disparador del plan B** | Si en el ensayo del domingo no llega al final: se agrega un disparador de 1 min solo durante la prueba | Si el primer lote falla: se revisa el encabezado del CSV y se agrega el alias de columna en `Logica.gs` (≈ 20 min) | Si el SPI de la Revisión 2 es < 0.90: el Proceso 3 se entrega sin el estado de cuenta con formato (solo texto) | Si se agota la cuota: se cambia a la cuenta de respaldo (≈ 15 min con `instalar()`) |
+| **Responsable** | Jehyson | Jehyson | Jehyson | Jehyson |
+| **Costo de la respuesta** | 3 h (dentro de 4.1–4.2 y 6.2) | 1.5 h (ya invertida en la v0.4) | 0 h (es orden de trabajo) | 0.5 h (cuenta de respaldo) |
+
+## 3. Riesgos que ya ocurrieron
+
+| Fecha | Riesgo | Qué pasó | Respuesta aplicada | Costo en horas |
+|---|---|---|---|---:|
+| 1 dic 2026 | R06 | En la revisión del código antes de subirlo a la nube se encontró que `18:30` en la hoja `Config` se leería como `1899-12-30`, y que el manifiesto no tenía el permiso para conocer el correo de la cuenta | Corrección v0.4 antes de la primera instalación (columna como texto, zona horaria de la hoja, permiso `userinfo.email`) y 2 pruebas automáticas nuevas | 1.5 |
+| 2 dic 2026 | R01 | Al planear el Proceso 2 se vio que, con solo horarios fijos, la prueba de las 7:00 a.m. no podía recorrer la cadena | Decisión D7 (encadenar por llegada de datos) incorporada al Proceso 2 | Incluido en 4.1–4.2 |
+
+## 4. Riesgo activado por el docente
+
+*Se llena cuando el docente active uno de los riesgos de este registro (entre la Revisión 2 y la Entrega).*
+
+| Fecha y hora | Riesgo activado | Qué pasó | Respuesta aplicada | Resultado | Costo en horas |
+|---|---|---|---|---|---:|
+| | | | | | |

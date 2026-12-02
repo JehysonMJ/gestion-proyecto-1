@@ -29,10 +29,16 @@ function alRecibirFormulario(e) {
   }]);
 }
 
-/** Disparador de tiempo (cada 10 min): primero catálogos y archivos, luego correo. */
+/**
+ * Disparador de tiempo (cada 10 min). Encadena los procesos por llegada de datos:
+ * catálogos y pedidos (Proceso 1) → en MODO=PRUEBA, rutas (Proceso 2) → cierres (Proceso 2).
+ * Así, si llegan todos los archivos juntos, un solo ciclo recorre la cadena completa (decisión D7).
+ */
 function cicloEntradas() {
   revisarCarpeta();
   revisarCorreo();
+  if (String(config_().MODO).toUpperCase() === 'PRUEBA') enviarRutas_(true);
+  procesarCierres_();
 }
 
 /** Lee los correos de pedido que no se han procesado. */

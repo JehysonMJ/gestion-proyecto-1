@@ -1,4 +1,6 @@
-"""PERT y ruta crítica (CPM) de la EDT de gestion-proyecto-1. Imprime tablas en Markdown."""
+"""PERT y ruta crítica (CPM) de la EDT de gestion-proyecto-1.
+Uso: python3 herramientas/pert.py   (imprime las tablas de 3-cronograma.md)
+valor_ganado.py importa calcular() para usar las mismas estimaciones."""
 import math
 from statistics import NormalDist
 
@@ -29,47 +31,57 @@ EDT = [
     ("1.7", "Cierre: indicadores, ROI, lecciones y acta", 3, 4, 6, ["7.2", "7.3", "1.6"]),
 ]
 
-T = {p: dict(nom=n, O=o, M=m, P=pp, dep=d) for p, n, o, m, pp, d in EDT}
-for t in T.values():
-    t["E"] = (t["O"] + 4 * t["M"] + t["P"]) / 6
-    t["sd"] = (t["P"] - t["O"]) / 6
-    t["var"] = t["sd"] ** 2
-    assert t["P"] <= 8
+def calcular():
+    """Regresa (T, orden, fin): T[paquete] con O, M, P, E, sd, var, ES, EF, LS, LF, H."""
+    T = {p: dict(nom=n, O=o, M=m, P=pp, dep=d) for p, n, o, m, pp, d in EDT}
+    for t in T.values():
+        t["E"] = (t["O"] + 4 * t["M"] + t["P"]) / 6
+        t["sd"] = (t["P"] - t["O"]) / 6
+        t["var"] = t["sd"] ** 2
+        assert t["P"] <= 8
+    orden = [p for p, *_ in EDT]  # ya está en orden topológico
+    for p in orden:
+        t = T[p]
+        t["ES"] = max((T[d]["EF"] for d in t["dep"]), default=0)
+        t["EF"] = t["ES"] + t["E"]
+    fin = max(t["EF"] for t in T.values())
+    suc = {p: [q for q in orden if p in T[q]["dep"]] for p in orden}
+    for p in reversed(orden):
+        t = T[p]
+        t["LF"] = min((T[s]["LS"] for s in suc[p]), default=fin)
+        t["LS"] = t["LF"] - t["E"]
+        t["H"] = t["LS"] - t["ES"]
+    return T, orden, fin
 
-orden = [p for p, *_ in EDT]  # ya está en orden topológico
-for p in orden:
-    t = T[p]
-    t["ES"] = max((T[d]["EF"] for d in t["dep"]), default=0)
-    t["EF"] = t["ES"] + t["E"]
-fin = max(t["EF"] for t in T.values())
-suc = {p: [q for q in orden if p in T[q]["dep"]] for p in orden}
-for p in reversed(orden):
-    t = T[p]
-    t["LF"] = min((T[s]["LS"] for s in suc[p]), default=fin)
-    t["LS"] = t["LF"] - t["E"]
-    t["H"] = t["LS"] - t["ES"]
 
-f = lambda x: f"{(0.0 if abs(x) < 0.005 else x):.2f}"
-print("| Paquete | Nombre | O | M | P | E = (O+4M+P)/6 | σ = (P−O)/6 | Depende de |")
-print("|---|---|---:|---:|---:|---:|---:|---|")
-for p in orden:
-    t = T[p]
-    print(f"| {p} | {t['nom']} | {t['O']} | {t['M']} | {t['P']} | {f(t['E'])} | {f(t['sd'])} | {', '.join(t['dep']) or '—'} |")
-sumM = sum(t["M"] for t in T.values()); sumE = sum(t["E"] for t in T.values())
-sumvar = sum(t["var"] for t in T.values())
-print(f"| **Total** | | {sum(t['O'] for t in T.values())} | **{sumM}** | {sum(t['P'] for t in T.values())} | **{f(sumE)}** | σ total = {f(math.sqrt(sumvar))} | |")
+def imprimir():
+    T, orden, fin = calcular()
+    f = lambda x: f"{(0.0 if abs(x) < 0.005 else x):.2f}"
+    print("| Paquete | Nombre | O | M | P | E = (O+4M+P)/6 | σ = (P−O)/6 | Depende de |")
+    print("|---|---|---:|---:|---:|---:|---:|---|")
+    for p in orden:
+        t = T[p]
+        print(f"| {p} | {t['nom']} | {t['O']} | {t['M']} | {t['P']} | {f(t['E'])} | {f(t['sd'])} | {', '.join(t['dep']) or '—'} |")
+    sumM = sum(t["M"] for t in T.values()); sumE = sum(t["E"] for t in T.values())
+    sumvar = sum(t["var"] for t in T.values())
+    print(f"| **Total** | | {sum(t['O'] for t in T.values())} | **{sumM}** | {sum(t['P'] for t in T.values())} | **{f(sumE)}** | σ total = {f(math.sqrt(sumvar))} | |")
 
-print("\nCPM\n| Paquete | ES | EF | LS | LF | Holgura | Crítico |")
-print("|---|---:|---:|---:|---:|---:|:---:|")
-crit = []
-for p in orden:
-    t = T[p]
-    c = abs(t["H"]) < 1e-9
-    if c: crit.append(p)
-    print(f"| {p} | {f(t['ES'])} | {f(t['EF'])} | {f(t['LS'])} | {f(t['LF'])} | {f(t['H'])} | {'**Sí**' if c else ''} |")
-var_c = sum(T[p]["var"] for p in crit)
-print("\nRuta crítica:", " → ".join(crit), "duración", f(fin), "σ", f(math.sqrt(var_c)))
-z = (88 - sumE) / math.sqrt(sumvar)
-print("Total E", f(sumE), "sumM", sumM, "P(total<=88) z", f(z), "p", f(NormalDist().cdf(z)))
-for h in (90, 92, 95):
-    print(h, f(NormalDist().cdf((h - sumE) / math.sqrt(sumvar))))
+    print("\nCPM\n| Paquete | ES | EF | LS | LF | Holgura | Crítico |")
+    print("|---|---:|---:|---:|---:|---:|:---:|")
+    crit = []
+    for p in orden:
+        t = T[p]
+        c = abs(t["H"]) < 1e-9
+        if c:
+            crit.append(p)
+        print(f"| {p} | {f(t['ES'])} | {f(t['EF'])} | {f(t['LS'])} | {f(t['LF'])} | {f(t['H'])} | {'**Sí**' if c else ''} |")
+    var_c = sum(T[p]["var"] for p in crit)
+    print("\nRuta crítica:", " → ".join(crit), "duración", f(fin), "σ", f(math.sqrt(var_c)))
+    z = (88 - sumE) / math.sqrt(sumvar)
+    print("Total E", f(sumE), "sumM", sumM, "P(total<=88) z", f(z), "p", f(NormalDist().cdf(z)))
+    for h in (90, 92, 95):
+        print(h, f(NormalDist().cdf((h - sumE) / math.sqrt(sumvar))))
+
+
+if __name__ == "__main__":
+    imprimir()
