@@ -31,14 +31,20 @@ function alRecibirFormulario(e) {
 
 /**
  * Disparador de tiempo (cada 10 min). Encadena los procesos por llegada de datos:
- * catálogos y pedidos (Proceso 1) → en MODO=PRUEBA, rutas (Proceso 2) → cierres (Proceso 2).
+ * catálogos y pedidos (Proceso 1) → en MODO=PRUEBA, rutas (Proceso 2) → cierres (Proceso 2) →
+ * pagos y crédito (Proceso 3) → en MODO=PRUEBA, estados de cuenta y reportes.
  * Así, si llegan todos los archivos juntos, un solo ciclo recorre la cadena completa (decisión D7).
  */
 function cicloEntradas() {
+  var prueba = String(config_().MODO).toUpperCase() === 'PRUEBA';
   revisarCarpeta();
   revisarCorreo();
-  if (String(config_().MODO).toUpperCase() === 'PRUEBA') enviarRutas_(true);
-  procesarCierres_();
+  if (prueba) enviarRutas_(true);
+  var cierres = procesarCierres_();
+  var pagos = procesarPagos_();
+  if (cierres || pagos) actualizarCredito_(pagos ? 'pagos' : 'cierre');
+  // En modo prueba la cadena termina en cuanto llegan los pagos: estados de cuenta y reportes sin esperar al lunes ni a las 07:00.
+  if (prueba && pagos) { estadosDeCuenta(); enviarReportes_(); }
 }
 
 /** Lee los correos de pedido que no se han procesado. */
@@ -118,7 +124,11 @@ function esCatalogo_(nombre) {
 function reemplazarHoja_(def, filas) {
   var sh = hoja_(def);
   if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, def.enc.length).clearContent();
-  agregar_(def, filas.map(function (r) { return sustituirCorreos_(r); }));
+  agregar_(def, filas.map(function (r) {
+    // Fechas siempre como aaaa-mm-dd: "05/11/2026" en una hoja en inglés se leería como 11 de mayo (riesgo R02).
+    Object.keys(r).forEach(function (k) { if (/^fecha|^actualizado$/.test(k)) r[k] = normalizarFecha(r[k]); });
+    return sustituirCorreos_(r);
+  }));
 }
 
 /** Cambia {{CORREO+alias}} por tucorreo+alias@gmail.com para que los avisos de prueba lleguen a tu bandeja. */

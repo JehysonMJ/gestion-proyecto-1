@@ -37,14 +37,15 @@ flowchart TD
 
     %% ---------- PROCESO 3 ----------
     subgraph P3["Proceso 3 · Cobranza"]
-        T07([07:00 diario<br/>facturas y pagos en /Entrada]) --> CON{¿El pago cuadra con una<br/>factura por folio y monto?}
+        T07([Al llegar pagos*.csv a /Entrada<br/>ciclo de 10 min · 07:00 diario]) --> CON{¿El pago cuadra con una<br/>factura por folio o por monto?}
         CON -- No o ya aplicado --> EXC
         CON -- Sí --> APL[(Facturas: saldo<br/>Pagos: aplicado)]
         APL --> VEN{¿Factura vencida con saldo<br/>o envases adeudados?}
         SAL --> VEN
         VEN -- Sí --> SUS[Suspender crédito]
         VEN -- No --> REA[Reactivar crédito]
-        TLUN([Lunes 08:00]) --> EDO[/Estado de cuenta<br/>a cada tienda a crédito/]
+        T07B([07:00 diario: vencimientos<br/>y después de cada cierre]) --> VEN
+        TLUN([Lunes 08:00<br/>en MODO=PRUEBA: al conciliar pagos]) --> EDO[/Estado de cuenta<br/>a cada tienda a crédito/]
         APL --> EDO
     end
 

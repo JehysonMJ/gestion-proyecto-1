@@ -9,7 +9,11 @@
  * En MODO=PRUEBA las rutas salen en cuanto se registran pedidos (decisión D7 de 4-herramientas.md),
  * para que la prueba de aceptación recorra la cadena completa sin esperar a las 19:00.
  *
- * Proceso 3: los disparadores existen y dejan constancia en la Bitácora; la lógica es de la Entrega.
+ * Proceso 3 (cobranza): completo.
+ *   - procesarPagos_     cuando llega pagos*.csv a /Entrada: concilia contra Facturas (RF10).
+ *   - actualizarCredito_ después de cada cierre o lote de pagos y a las 07:00: suspende o reactiva (RF11).
+ *   - estadosDeCuenta    lunes 08:00: estado de cuenta a cada tienda a crédito (RF12).
+ *   - cobranzaDiaria     07:00: vencimientos del día y reportes al dueño y a la contadora (RF13).
  */
 
 /** 19:00 — Envía a cada repartidor su ruta del siguiente día de reparto. (Paquete 4.1, RF08) */
@@ -90,7 +94,7 @@ function procesarCierres_() {
     var f = it.next();
     if (/^cierre.*\.csv$/i.test(f.getName())) archivos.push(f);
   }
-  if (!archivos.length) return;
+  if (!archivos.length) return 0;
   archivos.sort(function (a, b) { return a.getName().localeCompare(b.getName()); });
 
   var candado = LockService.getScriptLock();
@@ -116,14 +120,116 @@ function procesarCierres_() {
   } finally {
     candado.releaseLock();
   }
+  return archivos.length;
 }
 
-/** 07:00 — Concilia pagos, marca vencimientos y suspende/reactiva crédito. (Paquetes 5.1 y 5.2) */
+/* ======================= PROCESO 3 · COBRANZA ======================= */
+
+/**
+ * Lee cada pagos*.csv de /Entrada, concilia contra Facturas (RF10), guarda los aplicados en Pagos,
+ * manda a Excepciones lo que no cuadra y mueve el archivo a /Procesados. Regresa cuántos archivos procesó.
+ */
+function procesarPagos_() {
+  var entrada = DriveApp.getFolderById(prop_('ID_ENTRADA'));
+  var procesados = DriveApp.getFolderById(prop_('ID_PROCESADOS'));
+  var it = entrada.getFiles(), archivos = [];
+  while (it.hasNext()) {
+    var f = it.next();
+    if (/^pagos.*\.csv$/i.test(f.getName())) archivos.push(f);
+  }
+  if (!archivos.length) return 0;
+  archivos.sort(function (a, b) { return a.getName().localeCompare(b.getName()); });
+
+  var candado = LockService.getScriptLock();
+  candado.waitLock(30000);
+  try {
+    var hoy = ahora_(config_()).hoy;
+    archivos.forEach(function (f) {
+      var texto = f.getBlob().getDataAsString('UTF-8');
+      if (texto.indexOf('\uFFFD') >= 0) texto = f.getBlob().getDataAsString('Windows-1252');
+      var claves = {};
+      leer_(HOJAS.PAGOS).forEach(function (p) { claves[p.clave_origen] = true; });
+      var r = conciliarPagos(parsearCSV(texto), {
+        clientes: leer_(HOJAS.CLIENTES), facturas: leer_(HOJAS.FACTURAS), clavesAplicadas: claves, archivo: f.getName(), hoy: hoy
+      });
+      escribirTodo_(HOJAS.FACTURAS, r.facturas);
+      agregar_(HOJAS.PAGOS, r.aplicados);
+      r.errores.forEach(function (e) { excepcion_('Cobranza', 'PAGO', e.clave, e.detalle); });
+      f.moveTo(procesados);
+      var total = r.aplicados.reduce(function (s, p) { return s + p.monto; }, 0);
+      bitacora_('Cobranza', 'Pagos ' + f.getName(), r.aplicados.length + ' aplicado(s) por ' + pesos(total) + ', ' + r.errores.length + ' a excepciones');
+    });
+  } finally {
+    candado.releaseLock();
+  }
+  return archivos.length;
+}
+
+/**
+ * Suspende o reactiva el crédito de cada tienda según la regla R2 (RF11) y escribe el cambio en Clientes.
+ * Se llama a las 07:00 (vencimientos por fecha) y cada vez que llega un cierre o un lote de pagos.
+ */
+function actualizarCredito_(origen) {
+  var candado = LockService.getScriptLock();
+  candado.waitLock(30000);
+  try {
+    var hoy = ahora_(config_()).hoy;
+    var ev = evaluarCartera({ clientes: leer_(HOJAS.CLIENTES), facturas: leer_(HOJAS.FACTURAS), saldos: leer_(HOJAS.SALDO_ENVASES), hoy: hoy });
+    var cambios = {}, texto = [];
+    ev.forEach(function (x) {
+      cambios[x.id_cliente] = { estado_credito: x.ahora, motivo_suspension: x.motivo };
+      if (x.cambio) texto.push(x.id_cliente + ' ' + x.antes + ' → ' + x.ahora + (x.motivo ? ' (' + x.motivo + ')' : ''));
+    });
+    actualizarPorId_(HOJAS.CLIENTES, 'id_cliente', cambios);
+    if (texto.length) bitacora_('Cobranza', 'Crédito actualizado (' + origen + ')', texto.join('; '));
+    return texto.length;
+  } finally {
+    candado.releaseLock();
+  }
+}
+
+/** 07:00 — Vencimientos del día (suspende o reactiva crédito) y reportes al dueño y a la contadora. (5.2, 6.1) */
 function cobranzaDiaria() {
-  bitacora_('Cobranza', 'Disparo 07:00', 'Pendiente de implementar (Entrega)');
+  procesarPagos_();
+  actualizarCredito_('07:00');
+  enviarReportes_();
 }
 
-/** Lunes 08:00 — Estado de cuenta semanal a cada tienda a crédito. (Paquete 5.3) */
+/** Reporte de cartera y garrafones al dueño, y de conciliación y excepciones a la contadora (RF13). */
+function enviarReportes_() {
+  var cfg = config_();
+  var hoy = ahora_(cfg).hoy;
+  var datos = { clientes: leer_(HOJAS.CLIENTES), facturas: leer_(HOJAS.FACTURAS), saldos: leer_(HOJAS.SALDO_ENVASES),
+                pagos: leer_(HOJAS.PAGOS), excepciones: leer_(HOJAS.EXCEPCIONES), hoy: hoy };
+  var enviados = [];
+  if (cfg.CORREO_DUENO) {
+    var rd = reporteDueno(datos);
+    MailApp.sendEmail(cfg.CORREO_DUENO, rd.asunto, rd.cuerpo, { name: 'Agua Clara del Norte' });
+    enviados.push('dueño (vencido ' + pesos(rd.cifras.vencido) + ', ' + rd.cifras.prestados + ' garrafones)');
+  }
+  if (cfg.CORREO_CONTADORA) {
+    var rc = reporteContadora(datos);
+    MailApp.sendEmail(cfg.CORREO_CONTADORA, rc.asunto, rc.cuerpo, { name: 'Agua Clara del Norte' });
+    enviados.push('contadora');
+  }
+  bitacora_('Reportes', 'Reportes diarios', 'Enviados a: ' + (enviados.join(', ') || 'nadie (faltan correos en Config)'));
+}
+
+/** Lunes 08:00 — Estado de cuenta a cada tienda a crédito. (Paquete 5.3, RF12) */
 function estadosDeCuenta() {
-  bitacora_('Cobranza', 'Disparo lunes 08:00', 'Pendiente de implementar (Entrega)');
+  var cfg = config_();
+  var hoy = ahora_(cfg).hoy;
+  var datos = { facturas: leer_(HOJAS.FACTURAS), pagos: leer_(HOJAS.PAGOS), saldos: leer_(HOJAS.SALDO_ENVASES),
+                hoy: hoy, diasCredito: Number(cfg.DIAS_CREDITO) || 15 };
+  var enviados = [], sinCorreo = [];
+  leer_(HOJAS.CLIENTES).forEach(function (c) {
+    if (normalizarTexto(c.tipo) !== 'tienda' || normalizarTexto(c.credito) !== 'si') return;
+    if (!c.correo) { sinCorreo.push(c.id_cliente); return; }
+    var e = estadoDeCuenta(c, datos);
+    MailApp.sendEmail(c.correo, e.asunto, e.cuerpo, { name: 'Agua Clara del Norte' });
+    enviados.push(c.id_cliente);
+  });
+  sinCorreo.forEach(function (id) { excepcion_('Cobranza', 'ESTADO_CUENTA', id, 'La tienda ' + id + ' no tiene correo: no recibió su estado de cuenta'); });
+  bitacora_('Cobranza', 'Estados de cuenta', enviados.length + ' enviado(s): ' + enviados.join(', ') +
+            (sinCorreo.length ? '; sin correo: ' + sinCorreo.join(', ') : '') + '. Cuota de correo restante hoy: ' + MailApp.getRemainingDailyQuota());
 }

@@ -1,0 +1,12 @@
+id_pago,fecha,id_cliente,referencia,monto,folio,observacion_del_caso
+PG-01,04/12/2026,T001,Transferencia F-1001,"1,500.00",,Folio en la referencia y fecha de Excel: liquida F-1001 y reactiva a T001
+PG-02,2026-12-04,T002,Depósito ventanilla,1200,F-1002,Pago parcial con folio: F-1002 queda con saldo 1200
+PG-03,2026-12-04,T004,SPEI 889201,3200,,Sin folio: cuadra por monto exacto con F-1004
+PG-04,2026-12-04,T002,Pago,999,,No cuadra con ninguna factura: EXCEPCIÓN
+PG-05,2026-12-04,T001,Transferencia F-1001,1500,,Factura ya pagada por PG-01: EXCEPCIÓN
+PG-01,2026-12-04,T001,Transferencia F-1001,1500,,Mismo id de pago: DUPLICADO
+PG-06,2026-12-04,T003,Efectivo P-20261202-0006,500,,Tienda sin facturas: EXCEPCIÓN
+PG-07,2026-12-04,X999,Transferencia,100,,Cliente inexistente: EXCEPCIÓN
+PG-08,2026-12-04,T001,Transferencia,100,F-1004,Folio de otro cliente: EXCEPCIÓN
+PG-09,2026-12-04,T002,Transferencia,abc,F-1002,Monto inválido: EXCEPCIÓN
+PG-10,2026-12-04,T002,Transferencia,5000,F-1002,Mayor que el saldo que queda (1200): EXCEPCIÓN

@@ -47,12 +47,28 @@ Pedido recibido antes de la hora de corte (`HORA_CORTE`, 18:30) → se entrega e
 Regla: `prestados_nuevo = prestados_anterior + entregados − devueltos`. El pedido del día de ese cliente queda `ENTREGADO` (o `NO_ENTREGADO` si `entregados = 0`).
 Van a excepciones sin cambiar ningún saldo: cliente inexistente, cantidades que no son enteros, fila sin movimiento, más entregados que los del pedido, entrega sin pedido, cliente repetido en el mismo cierre y devoluciones que dejarían el saldo en negativo.
 
-## 4. Pagos (Proceso 3, se publica con la Entrega)
+## 4. Pagos (Proceso 3)
 
-**Archivo:** `pagos*.csv` con `id_pago, fecha, id_cliente, referencia, monto` y, si se conoce, `folio`.
+**Archivo:** `pagos*.csv` (por ejemplo `pagos_2026-12-04.csv`). Incluye transferencias, depósitos y el efectivo que cobran los repartidores contra entrega.
+
+| Columna | Obligatoria | Qué es |
+|---|:---:|---|
+| `id_pago` | Recomendada | Identificador único del pago. Si se repite (en el mismo archivo o en otro día), es **Duplicado**. Sin él, la clave es archivo + fila |
+| `fecha` | Sí | `aaaa-mm-dd` o `dd/mm/aaaa` |
+| `id_cliente` | Sí | |
+| `referencia` | No | Texto del banco. Si trae un folio de factura (por ejemplo "Transferencia F-1001"), se usa como folio |
+| `monto` | Sí | Se aceptan `1500`, `1,500.00` y `$1500` |
+| `folio` | No | Folio de la factura que se paga |
+
+**Cómo se concilia (regla R3 del acta):**
+1. **Por folio** (columna `folio` o folio en la referencia): la factura debe ser del mismo cliente, tener saldo y el pago no puede ser mayor que ese saldo. Se aceptan pagos parciales.
+2. **Sin folio:** por monto exacto contra el saldo de **una sola** factura del cliente. Si cuadra con varias, va a excepciones por ambigüedad.
+3. Lo que no cuadra va a `Excepciones` y no cambia ningún saldo.
+
+Después de cada lote de pagos (y de cada cierre, y a las 07:00) se revisa el crédito de las tiendas (regla R2): **SUSPENDIDO** si tienen una factura vencida con saldo o deben envases; **ACTIVO** si ya no tienen ninguno de los dos.
 
 ## 5. Modo prueba
 
 En la hoja `Config`: `MODO = PRUEBA` y `FECHA_OPERACION = aaaa-mm-dd`. El flujo usa esa fecha como "hoy", las rutas salen en cuanto se registran los pedidos y la `Bitacora` marca cada ejecución con `[PRUEBA fecha]`. Al terminar, se regresa a `MODO = NORMAL`.
 
-**Para recorrer la cadena completa en una sola pasada**, se suben juntos a `/Entrada` los catálogos, `pedidos*.csv` y `cierre_<fecha de entrega>.csv`. El ciclo los procesa en ese orden: catálogos → pedidos → rutas → cierre.
+**Para recorrer la cadena completa en una sola pasada**, se suben juntos a `/Entrada` los catálogos, `pedidos*.csv`, `cierre_<fecha de entrega>.csv` y `pagos*.csv`. El ciclo los procesa en ese orden: catálogos → pedidos → rutas → cierre → pagos → crédito → estados de cuenta y reportes.

@@ -126,13 +126,26 @@ function elegirDireccion(direccionesCliente, indicada) {
 }
 
 /**
+ * Fecha a 'aaaa-mm-dd'. Acepta 'aaaa-mm-dd' (con o sin hora) y 'dd/mm/aaaa' o 'dd-mm-aaaa',
+ * que es como Excel en español guarda las fechas. Otra cosa se regresa tal cual.
+ */
+function normalizarFecha(v) {
+  var s = String(v == null ? '' : v).trim();
+  var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  if (m) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  return s;
+}
+
+/**
  * Regla R2 (restricción del proyecto): una tienda pierde el crédito si tiene
  * una factura vencida con saldo O si debe envases (prestados > límite).
  */
 function evaluarCredito(cliente, facturasCliente, prestados, hoyStr) {
   var motivos = [];
   var vencidas = facturasCliente.filter(function (f) {
-    return Number(f.saldo) > 0 && String(f.fecha_vencimiento) < hoyStr;
+    return Number(f.saldo) > 0 && normalizarFecha(f.fecha_vencimiento) < hoyStr;
   });
   if (vencidas.length) motivos.push('pago vencido (' + vencidas.map(function (f) { return f.folio; }).join(', ') + ')');
   var limite = Number(cliente.limite_envases || 0);
@@ -225,6 +238,6 @@ if (typeof module !== 'undefined') {
     interpretarCorreoPedido: interpretarCorreoPedido, parsearCSV: parsearCSV,
     elegirDireccion: elegirDireccion, evaluarCredito: evaluarCredito,
     decidirFormaPago: decidirFormaPago, procesarPedido: procesarPedido,
-    generarIdPedido: generarIdPedido
+    generarIdPedido: generarIdPedido, normalizarFecha: normalizarFecha
   };
 }
