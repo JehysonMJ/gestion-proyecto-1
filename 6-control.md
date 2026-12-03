@@ -75,23 +75,27 @@ Ningún cambio del cliente se acepta ni se rechaza sin una solicitud de cambio p
 
 ### Registro de cambios
 
-| ID | Fecha | Lo pidió | Qué pidió | Decisión del cliente | Horas | Costo |
+| ID | Fecha | Lo pidió | Qué se pide | Decisión del cliente | Horas | Costo para el cliente |
 |---|---|---|---|---|---:|---:|
-| SC-01 | 4 dic 2026 | | *(se recibe en la Revisión 2)* | | | |
+| SC-01 | 3 dic 2026 | La consultora, a partir del riesgo R07 | Asegurar las horas de envío que firmó el cliente: rutas entre 19:00 y 19:10 (RF08) y estado de cuenta del lunes entre 08:00 y 08:15 (RF12) | *Pendiente: se presenta en la Revisión 2* | 1.67 (reserva) | $0.00 |
 
-### Formato de la solicitud (SC-01)
+En la Revisión 2 el cliente no pidió cambios. La solicitud SC-01 la origina la consultora: al construir el Proceso 2 se encontró que la plataforma no garantiza un criterio de aceptación firmado (riesgo R07), y cambiar cómo se cumple ese criterio requiere la aprobación del cliente (cláusula octava del contrato). El flujo no se toca hasta tener su decisión.
+
+### SC-01 · Hora de envío de las rutas (RF08) y del estado de cuenta (RF12)
 
 | Campo | Contenido |
 |---|---|
-| **Qué se pide** | *Con las palabras del cliente* |
-| **Por qué** | *Problema u oportunidad que lo origina* |
-| **Impacto en alcance** | *Requisitos (RF/RNF) nuevos o modificados, paquetes de la EDT que se agregan o cambian, y qué deja de hacerse si algo sale* |
-| **Impacto en horas** | *O, M y P de cada paquete afectado, E nuevo, y si toca la ruta crítica* |
-| **Impacto en fecha** | *¿Mueve la entrega del 7 de diciembre? ¿Cabe en la reserva de 7 h?* |
-| **Impacto en costo de construcción** | *Horas × $350 + IVA. Qué parte cubre la reserva y qué parte paga el cliente* |
-| **Impacto en costo de operación** | *Correos, minutos de disparadores u otros servicios. ¿Sigue por debajo de $500 al mes?* |
-| **Riesgos** | *Riesgos nuevos o que cambian de calificación en `5-riesgos.md`* |
-| **Conflicto entre interesados** | *¿Toca lo que se acordó en el acta (rutas, crédito o conciliación)? ¿Quién gana y quién cede?* |
-| **Alternativas** | *A) Hacerlo completo · B) Versión reducida · C) Dejarlo para una segunda fase · D) No hacerlo* |
-| **Recomendación** | *Cuál y por qué* |
-| **Decisión del cliente** | Aprobada / Rechazada / Aprobada con cambios · firma y fecha |
+| **Qué se pide** | Garantizar las horas que dicen los criterios de aceptación: rutas a los repartidores **entre las 19:00 y las 19:10** (RF08: "19:00 ± 10 min") y estado de cuenta a las tiendas **entre las 08:00 y las 08:15 del lunes** (RF12: "08:00 ± 15 min") |
+| **Por qué** | Apps Script no corre los disparadores por hora en el minuto exacto. Con `nearMinute` corre el minuto pedido "más o menos 15 minutos"; con solo `atHour`, Google elige un minuto dentro de esa hora y lo repite cada día ([referencia de `ClockTriggerBuilder`](https://developers.google.com/apps-script/reference/script/clock-trigger-builder), [guía de disparadores](https://developers.google.com/apps-script/guides/triggers/installable#time-driven_triggers)). La `Bitacora` lo confirma: el disparador de las 07:00 corrió a las **7:38** el 2 y el 3 de diciembre, y el de las 21:00 a las **21:37**. Las rutas (`atHour(19).nearMinute(0)`) salieron a las 19:02, pero pueden salir entre 18:45 y 19:15. El estado de cuenta (`atHour(8)`, sin `nearMinute`) puede salir a cualquier minuto entre 8:00 y 9:00. En la prueba de aceptación, el RF08 o el RF12 pueden no pasar |
+| **Impacto en alcance** | Ningún requisito nuevo. Cambia **cómo** se cumplen el RF08 (paquete 4.1) y el RF12 (paquete 5.3). Con la alternativa A cambiaría el texto de sus criterios de aceptación en `2-alcance.md` |
+| **Impacto en horas** | Alternativa C (la recomendada): O = 1 h, M = 1.5 h, P = 3 h → **E = 1.67 h** (rutas 1 h, estado de cuenta 0.5 h, pruebas). No toca la ruta crítica: 4.1 ya está terminado y 5.3 no bloquea a otro paquete |
+| **Impacto en fecha** | Ninguno. La entrega sigue el lunes 7 de diciembre a las 7:00 a.m. Cabe en la reserva de 7 h (`3-cronograma.md`) |
+| **Impacto en costo de construcción** | 1.67 h × $350 = **$583.33**, que salen de la reserva de contingencia (quedan 5.33 h). **El cliente paga $0**, porque el precio es fijo y los criterios del RF08 y del RF12 ya eran parte de lo cotizado |
+| **Impacto en costo de operación** | **$0.** No agrega disparadores: usa el ciclo de 10 minutos que ya existe. Agrega una lectura de la hoja `Pedidos` en los ciclos entre las 19:00 y las 19:10, y una consulta de la fecha del último estado de cuenta en los ciclos del lunes (≈ 2 s al día de los 90 min de cuota diaria de disparadores). Sigue en $245.96 al mes |
+| **Riesgos** | R07 baja de P 4 × I 3 = **12** a P 1 × I 3 = **3**. Riesgo nuevo: que se envíe dos veces (por el ciclo y por el disparador de respaldo). Las rutas ya están cubiertas: solo se envían pedidos en estado `ASIGNADO`, y al enviarse pasan a `EN_RUTA`. Para el estado de cuenta se guarda la fecha del último envío y no se repite en la misma semana |
+| **Conflicto entre interesados** | No toca lo acordado en el acta. Favorece al jefe de reparto (ruta a tiempo) y a la contadora (las tiendas reciben su estado de cuenta temprano el lunes). El dueño no se ve afectado |
+| **Alternativas** | **A) Relajar los criterios** (rutas entre 18:45 y 19:15, estado de cuenta entre 8:00 y 9:00): 0 h; el cliente acepta criterios más débiles. **B) Adelantar los disparadores** (18:50 y 07:50): 0.25 h; los correos pueden llegar antes de la hora pedida. **C) Enviar desde el ciclo de 10 minutos:** a partir de las 19:00 el primer ciclo que encuentre pedidos `ASIGNADO` para mañana envía las rutas (19:00–19:10), y el lunes a partir de las 08:00 el primer ciclo envía los estados de cuenta si no se han enviado esa semana (08:00–08:10); 1.67 h. **D) No hacer nada:** 0 h; el RF08 o el RF12 pueden fallar cualquier día, incluida la prueba de aceptación |
+| **Recomendación** | **C.** Cumple el criterio original sin pedirle al cliente que acepte menos, cuesta $0 al cliente y a la operación, y elimina un riesgo de la prueba de aceptación. Los disparadores de las 19:00 y del lunes a las 08:00 se conservan como respaldo |
+| **Decisión del cliente** | *Se llena después de la Revisión 2 con lo que decida el cliente.* Aprobada / Rechazada / Aprobada con cambios · fecha |
+
+Cualquier otra solicitud de cambio usa el mismo formato.
