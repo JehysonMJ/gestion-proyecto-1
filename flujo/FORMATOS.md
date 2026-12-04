@@ -69,6 +69,6 @@ Después de cada lote de pagos (y de cada cierre, y a las 07:00) se revisa el cr
 
 ## 5. Modo prueba
 
-En la hoja `Config`: `MODO = PRUEBA` y `FECHA_OPERACION = aaaa-mm-dd`. El flujo usa esa fecha como "hoy", las rutas salen en cuanto se registran los pedidos y la `Bitacora` marca cada ejecución con `[PRUEBA fecha]`. Al terminar, se regresa a `MODO = NORMAL`.
+En la hoja `Config`: `MODO = PRUEBA`, `FECHA_OPERACION = aaaa-mm-dd` y, si se quiere, `HORA_OPERACION = HH:mm` (09:00 si se deja vacía). El flujo usa esa fecha y esa hora como "ahora", sin importar a qué hora real se haga la prueba, las rutas salen en cuanto se registran los pedidos y la `Bitacora` marca cada ejecución con `[PRUEBA fecha]`. Al terminar, se regresa a `MODO = NORMAL`.
 
 **Para recorrer la cadena completa en una sola pasada**, se suben juntos a `/Entrada` los catálogos, `pedidos*.csv`, `cierre_<fecha de entrega>.csv` y `pagos*.csv`. El ciclo los procesa en ese orden: catálogos → pedidos → rutas → cierre → pagos → crédito → estados de cuenta y reportes.

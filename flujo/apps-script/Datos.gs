@@ -58,8 +58,8 @@ function config_() {
 }
 
 /**
- * "Ahora" del flujo. En MODO=PRUEBA la fecha sale de FECHA_OPERACION para que la
- * prueba de aceptación pueda simular cualquier día sin esperar al calendario real.
+ * "Ahora" del flujo. En MODO=PRUEBA la fecha sale de FECHA_OPERACION y la hora de HORA_OPERACION
+ * (09:00 si no hay), para que la prueba de aceptación simule cualquier día a cualquier hora del reloj real.
  */
 function ahora_(cfg) {
   var real = new Date();
@@ -67,6 +67,10 @@ function ahora_(cfg) {
   var hora = Utilities.formatDate(real, ZONA, 'HH:mm');
   if (String(cfg.MODO).toUpperCase() === 'PRUEBA' && /^\d{4}-\d{2}-\d{2}$/.test(cfg.FECHA_OPERACION)) {
     hoy = cfg.FECHA_OPERACION;
+    // También se simula la hora: si no, un ensayo corrido después de HORA_CORTE (18:30) manda los pedidos
+    // dos días adelante y el cierre no los encuentra (pasó en el ensayo del 3 dic a las 22:00).
+    var h = String(cfg.HORA_OPERACION || '').match(/^(\d{1,2}):(\d{2})$/);
+    hora = h ? ('0' + h[1]).slice(-2) + ':' + h[2] : '09:00';
   }
   return { hoy: hoy, hora: hora, marca: Utilities.formatDate(real, ZONA, 'yyyy-MM-dd HH:mm:ss') };
 }

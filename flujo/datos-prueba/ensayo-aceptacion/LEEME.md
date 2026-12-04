@@ -4,7 +4,7 @@ Datos **nuevos** (otros clientes, folios y direcciones que los de `datos-prueba/
 
 ## Cómo se corre
 
-1. En la hoja `Config`: `MODO = PRUEBA` y `FECHA_OPERACION = 2026-12-07` (el lunes de la prueba).
+1. En la hoja `Config`: `MODO = PRUEBA`, `FECHA_OPERACION = 2026-12-07` (el lunes de la prueba) y `HORA_OPERACION = 09:00` (antes del corte de las 18:30, para que los pedidos sean para el martes 8 aunque el ensayo se haga de noche).
 2. Subir **los 10 archivos juntos** a `Purificadora - Flujo/Entrada`.
 3. No tocar nada. En el siguiente ciclo de 10 minutos se recorre la cadena completa.
 4. Al terminar: `MODO = NORMAL` y `FECHA_OPERACION` vacía.

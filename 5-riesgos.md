@@ -58,6 +58,7 @@ quadrantChart
 |---|---|---|---|---:|
 | 1 dic 2026 | R06 | En la revisión del código antes de subirlo a la nube se encontró que `18:30` en la hoja `Config` se leería como `1899-12-30`, y que el manifiesto no tenía el permiso para conocer el correo de la cuenta | Corrección v0.4 antes de la primera instalación (columna como texto, zona horaria de la hoja, permiso `userinfo.email`) y 2 pruebas automáticas nuevas | 1.5 |
 | 2 dic 2026 | R01 | Al planear el Proceso 2 se vio que, con solo horarios fijos, la prueba de las 7:00 a.m. no podía recorrer la cadena | Decisión D7 (encadenar por llegada de datos) incorporada al Proceso 2 | Incluido en 4.1–4.2 |
+| 3 dic 2026 | R01 (variante no prevista) | En el **ensayo de la prueba de aceptación** (22:00, `FECHA_OPERACION = 2026-12-07`), el modo prueba simulaba la fecha pero usaba la **hora real**. Como las 22:00 son después del corte de las 18:30, los 6 pedidos quedaron para el día 9 en vez del 8: no salieron rutas y el cierre del día 8 rechazó sus 7 filas. Catálogos, pedidos, pagos, crédito, estados de cuenta y reportes sí funcionaron | Flujo v0.8: en modo prueba también se simula la hora (`HORA_OPERACION`, 09:00 por defecto). Se quitaron los 6 pedidos y 3 pagos del ensayo fallido (la evidencia queda en `Bitacora` y `Excepciones`) y se repitió el ensayo | 0.5 |
 
 ## 4. Riesgo activado por el docente
 

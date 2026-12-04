@@ -33,6 +33,7 @@ var CONFIG_INICIAL = [
   ['MAX_GARRAFONES', '100', 'Máximo de garrafones por pedido (validación)'],
   ['MODO', 'NORMAL', 'NORMAL o PRUEBA. En PRUEBA se usa FECHA_OPERACION como "hoy"'],
   ['FECHA_OPERACION', '', 'Solo en MODO=PRUEBA: fecha simulada aaaa-mm-dd'],
+  ['HORA_OPERACION', '09:00', 'Solo en MODO=PRUEBA: hora simulada HH:mm (antes de HORA_CORTE para que los pedidos sean del día siguiente)'],
   ['ASUNTO_PEDIDO', 'pedido', 'Palabra que debe traer el asunto de un correo de pedido'],
   ['CORREO_DUENO', '', 'Correo del dueño (reportes)'],
   ['CORREO_JEFE_REPARTO', '', 'Correo del jefe de reparto (reportes)'],
