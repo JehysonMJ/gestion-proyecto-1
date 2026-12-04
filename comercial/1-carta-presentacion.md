@@ -4,9 +4,9 @@
 
 **Monterrey, Nuevo León, a 25 de noviembre de 2026**
 
-**Sr. Mauricio Villarreal Treviño**
-Director General
-Purificadora Agua Clara del Norte, S.A. de C.V.
+**Sr. Mauricio Villarreal Treviño**\
+Director General\
+Purificadora Agua Clara del Norte, S.A. de C.V.\
 Presente
 
 Estimado Sr. Villarreal:
@@ -39,9 +39,9 @@ Con gusto resolvemos cualquier duda en una llamada de 20 minutos.
 
 Atentamente,
 
-**Jehyson Martinez Jimenez**
-Líder de proyecto
-Garza Consultores en Automatización
+**Jehyson Martinez Jimenez**\
+Líder de proyecto\
+Garza Consultores en Automatización\
 *Procesos que corren solos*
 
 ---

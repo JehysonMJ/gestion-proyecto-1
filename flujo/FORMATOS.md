@@ -44,7 +44,7 @@ Pedido recibido antes de la hora de corte (`HORA_CORTE`, 18:30) → se entrega e
 | `devueltos` | Sí (vacío = 0) | Envases vacíos que se recogieron |
 | `id_pedido` | No | Solo si el cliente tuvo dos pedidos el mismo día y se quiere indicar cuál |
 
-Regla: `prestados_nuevo = prestados_anterior + entregados − devueltos`. El pedido del día de ese cliente queda `ENTREGADO` (o `NO_ENTREGADO` si `entregados = 0`).
+Regla: `prestados_nuevo = prestados_anterior + entregados − devueltos`. El pedido del día de ese cliente queda `ENTREGADO` (o `NO_ENTREGADO` si `entregados = 0`).\
 Van a excepciones sin cambiar ningún saldo: cliente inexistente, cantidades que no son enteros, fila sin movimiento, más entregados que los del pedido, entrega sin pedido, cliente repetido en el mismo cierre y devoluciones que dejarían el saldo en negativo.
 
 ## 4. Pagos (Proceso 3)

@@ -9,7 +9,7 @@ Todo corre en los servidores de Google con una cuenta gratuita de Gmail. Despué
 1. Entra a <https://script.google.com> con la cuenta del proyecto y elige **Nuevo proyecto**. Nómbralo `gestion-proyecto-1`.
 2. En **Configuración del proyecto** (engrane), activa **Mostrar el archivo de manifiesto "appsscript.json"**.
 3. Copia el contenido de cada archivo de `flujo/apps-script/` en un archivo del mismo nombre en el editor (botón **+ → Secuencia de comandos**):
-   `appsscript.json`, `Config.gs`, `Logica.gs`, `LogicaRutas.gs`, `LogicaCobranza.gs`, `Datos.gs`, `Muestra.gs`, `Pedidos.gs`, `Procesos2y3.gs`, `Instalar.gs`.
+   `appsscript.json`, `Config.gs`, `Logica.gs`, `LogicaRutas.gs`, `LogicaCobranza.gs`, `Datos.gs`, `Muestra.gs`, `Pedidos.gs`, `Procesos2y3.gs`, `Instalar.gs`.\
    Borra el `Código.gs` vacío que viene por omisión.
 4. Selecciona la función **`instalar`** en la barra superior y presiona **Ejecutar**.
 5. Google pedirá permisos: **Revisar permisos → tu cuenta → Configuración avanzada → Ir a gestion-proyecto-1 (no seguro) → Permitir**. (Sale "no seguro" porque el script es tuyo y no está publicado; es normal.)

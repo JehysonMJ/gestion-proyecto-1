@@ -1,7 +1,7 @@
 # Misión 8. Calidad y cierre
 
-**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte
-**Versión:** 1.0 · 3 de diciembre de 2026 · Flujo v0.8
+**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
+**Versión:** 1.0 · 3 de diciembre de 2026 · Flujo v0.8\
 **Responsable:** Jehyson Martinez Jimenez · Garza Consultores en Automatización
 
 ## 1. Pruebas por requisito
@@ -84,8 +84,8 @@ ROI = (ahorro de un año − costo del año 1) / costo del año 1. Recuperación
 
 ## 5. Acta de aceptación
 
-**Proyecto:** Automatización de pedidos, rutas y envases, y cobranza
-**Cliente:** Purificadora Agua Clara del Norte, S.A. de C.V. · **Consultora:** Garza Consultores en Automatización
+**Proyecto:** Automatización de pedidos, rutas y envases, y cobranza\
+**Cliente:** Purificadora Agua Clara del Norte, S.A. de C.V. · **Consultora:** Garza Consultores en Automatización\
 **Contrato:** GCA-2026-001 · **Fecha de la prueba de aceptación:** lunes 7 de diciembre de 2026
 
 ### Lo entregado

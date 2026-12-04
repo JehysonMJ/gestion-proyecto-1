@@ -17,7 +17,7 @@ Las dos marcas son inventadas para el proyecto. Los SVG tienen el texto converti
 | Cielo | `#D8F1FB` | Fondos claros |
 | Gris | `#5B6B7A` | Textos secundarios |
 
-**Tipografía:** Poppins Bold (nombre) y Poppins Medium (subtítulo).
+**Tipografía:** Poppins Bold (nombre) y Poppins Medium (subtítulo).\
 **Archivos:** `agua-clara-logo.svg/.png` (horizontal) y `agua-clara-icono.svg/.png` (solo la gota, para avatar o encabezado de correos).
 
 ## Consultora: Garza Consultores en Automatización
@@ -32,7 +32,7 @@ Las dos marcas son inventadas para el proyecto. Los SVG tienen el texto converti
 | Verde azulado | `#12A39A` | Pico, nodos, subtítulo |
 | Verde claro | `#8FD9D3` | Acentos sobre fondo oscuro |
 
-**Tipografía:** Poppins Bold (nombre), Poppins Medium (subtítulo) y Poppins Light (lema).
+**Tipografía:** Poppins Bold (nombre), Poppins Medium (subtítulo) y Poppins Light (lema).\
 **Archivos:** `garza-logo.svg/.png` (horizontal) y `garza-icono.svg/.png` (ícono cuadrado, para el avatar del repositorio o la portada del video).
 
 ## Dónde se usan

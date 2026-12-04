@@ -1,6 +1,6 @@
 # Misión 5. Riesgos
 
-**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte
+**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
 **Versión:** 1.0 · 2 de diciembre de 2026 · Responsable de riesgos: Jehyson Martinez Jimenez
 
 ## 1. Registro de riesgos

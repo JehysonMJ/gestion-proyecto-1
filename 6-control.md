@@ -1,6 +1,6 @@
 # Misión 6. Control y cambios
 
-**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte
+**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
 **Versión:** 1.0 · 2 de diciembre de 2026
 
 ## 1. Tablero

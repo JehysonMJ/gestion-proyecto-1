@@ -1,10 +1,10 @@
 # Misión 1. Acta de constitución e interesados
 
-**Proyecto:** Automatización de pedidos, rutas/envases y cobranza
-**Cliente:** Purificadora Agua Clara del Norte, S.A. de C.V. (empresa ficticia)
-**Consultora:** Garza Consultores en Automatización
-**Líder y control del proyecto:** Jehyson Martinez Jimenez (proyecto individual: la misma persona lleva los dos roles)
-**Fecha del acta:** 30 de noviembre de 2026
+**Proyecto:** Automatización de pedidos, rutas/envases y cobranza\
+**Cliente:** Purificadora Agua Clara del Norte, S.A. de C.V. (empresa ficticia)\
+**Consultora:** Garza Consultores en Automatización\
+**Líder y control del proyecto:** Jehyson Martinez Jimenez (proyecto individual: la misma persona lleva los dos roles)\
+**Fecha del acta:** 30 de noviembre de 2026\
 **Versión:** 1.0
 
 ---

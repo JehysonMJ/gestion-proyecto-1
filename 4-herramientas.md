@@ -1,7 +1,7 @@
 # Misión 4. Herramientas y arquitectura
 
-**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte
-**Versión:** 1.0 · 1 de diciembre de 2026
+**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
+**Versión:** 1.0 · 1 de diciembre de 2026\
 **Decisión:** **Google Apps Script con Google Sheets, Gmail, Forms y Drive**, en Google Workspace Business Starter (o en una cuenta gratuita de Gmail para la prueba de aceptación).
 
 ## 1. Qué tiene que poder hacer la herramienta

@@ -1,6 +1,6 @@
 # Misión 2. Alcance
 
-**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte
+**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
 **Versión:** 1.0 · 1 de diciembre de 2026 · Línea base del alcance (cualquier cambio requiere una solicitud de cambio en `6-control.md`)
 
 ## 1. Requisitos funcionales (MoSCoW)

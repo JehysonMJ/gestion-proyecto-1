@@ -1,7 +1,7 @@
 # Misión 3. Cronograma y costos
 
-**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte
-**Versión:** 1.0 · 1 de diciembre de 2026 · Línea base de tiempo y costo
+**Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
+**Versión:** 1.0 · 1 de diciembre de 2026 · Línea base de tiempo y costo\
 **Cálculo reproducible:** [`herramientas/pert.py`](herramientas/pert.py) (Python 3; `python3 herramientas/pert.py`)
 
 ## 1. Estimación de tres puntos (PERT)
