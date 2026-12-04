@@ -9,7 +9,7 @@ Todo corre en los servidores de Google con una cuenta gratuita de Gmail. Despué
 1. Entra a <https://script.google.com> con la cuenta del proyecto y elige **Nuevo proyecto**. Nómbralo `gestion-proyecto-1`.
 2. En **Configuración del proyecto** (engrane), activa **Mostrar el archivo de manifiesto "appsscript.json"**.
 3. Copia el contenido de cada archivo de `flujo/apps-script/` en un archivo del mismo nombre en el editor (botón **+ → Secuencia de comandos**):
-   `appsscript.json`, `Config.gs`, `Logica.gs`, `Datos.gs`, `Muestra.gs`, `Pedidos.gs`, `Procesos2y3.gs`, `Instalar.gs`.
+   `appsscript.json`, `Config.gs`, `Logica.gs`, `LogicaRutas.gs`, `LogicaCobranza.gs`, `Datos.gs`, `Muestra.gs`, `Pedidos.gs`, `Procesos2y3.gs`, `Instalar.gs`.
    Borra el `Código.gs` vacío que viene por omisión.
 4. Selecciona la función **`instalar`** en la barra superior y presiona **Ejecutar**.
 5. Google pedirá permisos: **Revisar permisos → tu cuenta → Configuración avanzada → Ir a gestion-proyecto-1 (no seguro) → Permitir**. (Sale "no seguro" porque el script es tuyo y no está publicado; es normal.)
@@ -62,4 +62,4 @@ Para repetir la demostración desde cero, ejecuta `reiniciarMovimientos()`.
 
 Sube a `/Entrada` sus catálogos con los mismos nombres (`clientes.csv`, `direcciones.csv`, `colonias_rutas.csv`, `rutas.csv`, `repartidores.csv`, `facturas.csv`, `saldo_envases.csv`) y sus pedidos (`pedidos_*.csv`). Los catálogos se cargan primero y luego los pedidos. Nadie vuelve a tocar nada.
 
-Si la prueba ocurre fuera del horario real (las rutas salen a las 19:00), en la hoja `Config` pon `MODO = PRUEBA` y `FECHA_OPERACION = aaaa-mm-dd`. Ver la decisión D4 en `4-herramientas.md`.
+Para la prueba de aceptación, en la hoja `Config` pon `MODO = PRUEBA`, `FECHA_OPERACION = aaaa-mm-dd` y `HORA_OPERACION = 09:00`, y sube todos los archivos juntos a `/Entrada`: un ciclo de 10 minutos recorre la cadena completa (decisiones D4 y D7 en `4-herramientas.md`; ensayo en `datos-prueba/ensayo-aceptacion/`). Al terminar, regresa a `MODO = NORMAL`.

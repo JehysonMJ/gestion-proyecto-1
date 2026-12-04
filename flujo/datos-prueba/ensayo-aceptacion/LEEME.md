@@ -23,3 +23,10 @@ La misma simulación corre fuera de Google con `node flujo/pruebas/prueba_ensayo
 | Crédito (Proceso 3) | T101 `SUSPENDIDO → ACTIVO` (pagó) y T102 `SUSPENDIDO → ACTIVO` (devolvió envases) |
 | Estados de cuenta | T101, T102 y T103 reciben el suyo; T104 no tiene correo y va a excepciones |
 | Reportes | Dueño: $2,900 por cobrar, $0 vencido, 0 suspendidos, 64 garrafones prestados. Contadora: 3 pagos y las excepciones sin atender |
+
+## Resultado en la nube
+
+| Corrida | Hora real | Resultado |
+|---|---|---|
+| 1 | 3 dic 2026, 21:59–22:02 | **No pasa.** El modo prueba simulaba la fecha, pero usaba la hora real (22:00, después del corte): los pedidos quedaron para el día 9, no salieron rutas y el cierre rechazó sus 7 filas. Corregido en el flujo v0.8 (`HORA_OPERACION`) |
+| 2 | 3 dic 2026, 22:19:04–22:19:46 | **Pasa.** Un solo ciclo de 10 minutos recorrió la cadena completa en **42 segundos**, sin que nadie tocara nada. 7 catálogos; 10 pedidos (6 asignados, 3 con error y 1 duplicado); 5 rutas con 6 pedidos para el 8; cierre con 6 filas aplicadas y 1 con error; 3 pagos por $2,900 y 2 a excepciones; T101 y T102 `SUSPENDIDO → ACTIVO`; estados de cuenta a T101, T102 y T103 (T104 sin correo); reportes al dueño ($0 vencido, 64 garrafones) y a la contadora. Saldos y facturas iguales a lo esperado. Se usaron 11 correos (5 rutas, 1 resumen, 3 estados de cuenta y 2 reportes) |

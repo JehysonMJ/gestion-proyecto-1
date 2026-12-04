@@ -5,7 +5,8 @@
 **Consultora:** Garza Consultores en Automatización  
 **Cliente:** Purificadora Agua Clara del Norte (ficticia), con reparto a domicilio y a tiendas  
 **Responsable:** Jehyson Martinez Jimenez (proyecto individual: líder y control)  
-**Video de los 3 procesos:** _[liga pendiente]_
+**Video de los 3 procesos (3 min):** _[liga pendiente]_  
+**Tablero:** [GitHub Projects](https://github.com/users/JehysonMJ/projects) · **Estado:** flujo v0.8 corriendo en Google Apps Script; 17 de 18 requisitos probados en la nube
 
 ## Los 3 procesos encadenados
 1. **Pedidos:** cada pedido que llega por correo o formulario se registra y se asigna a la ruta del día siguiente según la colonia.
@@ -22,7 +23,8 @@
 | 5. Riesgos | [5-riesgos.md](5-riesgos.md) |
 | 6. Control y cambios | [6-control.md](6-control.md) |
 | 7. Producto | [/flujo](flujo/) |
-| 8. Calidad y cierre | 8-cierre.md |
+| 8. Calidad y cierre | [8-cierre.md](8-cierre.md) |
 | Comercial: carta, propuesta y contrato | [comercial/](comercial/) |
+| Identidad visual | [identidad/](identidad/) |
 
 Presupuesto de operación: ≤ $500 MXN al mes. Entrega: lunes 7 de diciembre de 2026, 7:00 a.m.
