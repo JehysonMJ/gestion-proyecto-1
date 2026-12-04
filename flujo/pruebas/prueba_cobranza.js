@@ -38,6 +38,11 @@ const saldos = cierre.saldos;
 verifica('Monto con coma de miles y signo de pesos', L.leerMonto('$1,500.00') === 1500 && L.leerMonto('1200') === 1200 && isNaN(L.leerMonto('abc')) && isNaN(L.leerMonto('0')) && isNaN(L.leerMonto('-5')));
 verifica('Fecha de Excel 04/12/2026 se lee como 2026-12-04', L.normalizarFecha('04/12/2026') === '2026-12-04');
 
+// SC-01: el ciclo de 10 min envía los estados de cuenta el lunes desde las 08:00, una vez
+verifica('SC-01: lunes 7 a las 07:59 no; a las 08:00 sí; si ya salieron ese día, no se repiten; martes 8 no',
+  !L.tocaEstadosDeCuenta('2026-12-07', '07:59', '') && L.tocaEstadosDeCuenta('2026-12-07', '08:00', '2026-11-30') &&
+  !L.tocaEstadosDeCuenta('2026-12-07', '08:10', '2026-12-07') && !L.tocaEstadosDeCuenta('2026-12-08', '08:00', ''));
+
 // ---------- Crédito ANTES de los pagos (4 dic) ----------
 const clientes0 = cat.clientes.map((c) => Object.assign({}, c));
 const antes = L.evaluarCartera({ clientes: clientes0, facturas: cat.facturas, saldos: cat.saldos, hoy: '2026-12-04' });

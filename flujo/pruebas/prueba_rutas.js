@@ -63,6 +63,10 @@ verifica('Ruta sin repartidor no se envía y se reporta', sinRep.sinRepartidor.l
 const yaEnviados = pedidos.map((p) => Object.assign({}, p, { estado: 'EN_RUTA' }));
 verifica('Pedidos ya enviados (EN_RUTA) no se vuelven a mandar', L.armarRutas(yaEnviados, Object.assign({ fecha: '2026-12-03' }, cat)).total === 0);
 
+// SC-01: el ciclo de 10 min envía las rutas desde las 19:00
+verifica('SC-01: a las 18:59 todavía no toca enviar rutas; a las 19:00 y a las 23:50 sí',
+  !L.tocaEnviarRutas('18:59', '19') && L.tocaEnviarRutas('19:00', '19') && L.tocaEnviarRutas('23:50', '19') && !L.tocaEnviarRutas('07:00', '19'));
+
 // ---------- Proceso 2b: cierre del día ----------
 const enRuta = pedidos.map((p) => Object.assign({}, p, { estado: 'EN_RUTA' }));
 verifica('Fecha del cierre sale del nombre del archivo', L.fechaDeCierre('cierre_2026-12-03.csv', 'x') === '2026-12-03' && L.fechaDeCierre('cierre.csv', '2026-12-04') === '2026-12-04');

@@ -28,7 +28,7 @@ flowchart TD
 
     %% ---------- PROCESO 2 ----------
     subgraph P2["Proceso 2 · Rutas y envases"]
-        T19([19:00 diario<br/>en MODO=PRUEBA: al registrar pedidos]) --> RUT[Agrupar pedidos de mañana<br/>por ruta]
+        T19([Ciclo de 10 min desde las 19:00<br/>respaldo 19:00 · en MODO=PRUEBA: al registrar pedidos]) --> RUT[Agrupar pedidos de mañana<br/>por ruta]
         PED --> RUT
         RUT --> MAILR[/Correo a cada repartidor<br/>con su ruta y cobros contra entrega/]
         T21([Al llegar cierre_fecha.csv a /Entrada<br/>ciclo de 10 min · revisión 21:00]) --> CIE[Registrar entregados<br/>y devueltos por cliente]
@@ -45,7 +45,7 @@ flowchart TD
         VEN -- Sí --> SUS[Suspender crédito]
         VEN -- No --> REA[Reactivar crédito]
         T07B([07:00 diario: vencimientos<br/>y después de cada cierre]) --> VEN
-        TLUN([Lunes 08:00<br/>en MODO=PRUEBA: al conciliar pagos]) --> EDO[/Estado de cuenta<br/>a cada tienda a crédito/]
+        TLUN([Lunes: ciclo de 10 min desde las 08:00<br/>respaldo 08:00 · en MODO=PRUEBA: al conciliar pagos]) --> EDO[/Estado de cuenta<br/>a cada tienda a crédito/]
         APL --> EDO
     end
 

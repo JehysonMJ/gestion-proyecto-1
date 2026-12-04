@@ -36,15 +36,20 @@ function alRecibirFormulario(e) {
  * Así, si llegan todos los archivos juntos, un solo ciclo recorre la cadena completa (decisión D7).
  */
 function cicloEntradas() {
-  var prueba = String(config_().MODO).toUpperCase() === 'PRUEBA';
+  var cfg = config_();
+  var prueba = String(cfg.MODO).toUpperCase() === 'PRUEBA';
+  var t = ahora_(cfg);
   revisarCarpeta();
   revisarCorreo();
-  if (prueba) enviarRutas_(true);
+  // SC-01: desde las 19:00 el ciclo envía las rutas (19:00–19:10); el disparador de las 19:00 queda de respaldo.
+  if (prueba || tocaEnviarRutas(t.hora, cfg.HORA_RUTAS)) enviarRutas_(true);
   var cierres = procesarCierres_();
   var pagos = procesarPagos_();
   if (cierres || pagos) actualizarCredito_(pagos ? 'pagos' : 'cierre');
   // En modo prueba la cadena termina en cuanto llegan los pagos: estados de cuenta y reportes sin esperar al lunes ni a las 07:00.
-  if (prueba && pagos) { estadosDeCuenta(); enviarReportes_(); }
+  if (prueba && pagos) { estadosDeCuenta_(true); enviarReportes_(); }
+  // SC-01: el lunes desde las 08:00 el ciclo envía los estados de cuenta una vez (08:00–08:10).
+  else if (!prueba && tocaEstadosDeCuenta(t.hoy, t.hora, PropertiesService.getScriptProperties().getProperty('ULTIMO_ESTADO_CUENTA'))) estadosDeCuenta_(false);
 }
 
 /** Lee los correos de pedido que no se han procesado. */

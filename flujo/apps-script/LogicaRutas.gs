@@ -10,6 +10,14 @@ function proximoDiaReparto(hoyStr, repartoDomingo) {
   return calcularFechaEntrega(hoyStr, '00:00', '23:59', repartoDomingo);
 }
 
+/**
+ * SC-01: ¿ya toca enviar las rutas desde el ciclo de 10 min? A partir de HORA_RUTAS (19) y hasta medianoche.
+ * Como el ciclo corre cada 10 min, la ruta sale entre 19:00 y 19:10 (criterio del RF08).
+ */
+function tocaEnviarRutas(horaStr, horaRutas) {
+  return Number(String(horaStr).split(':')[0]) >= Number(horaRutas || 19);
+}
+
 /** Busca un registro por id sin importar mayúsculas ni espacios. */
 function buscarPorId_(lista, campo, valor) {
   var v = normalizarTexto(valor);
@@ -195,7 +203,7 @@ function aplicarCierre(filas, ctx) {
 /* Para pruebas con Node (en Apps Script no existe `module`). */
 if (typeof module !== 'undefined') {
   module.exports = {
-    proximoDiaReparto: proximoDiaReparto, armarRutas: armarRutas, correoRuta: correoRuta,
+    proximoDiaReparto: proximoDiaReparto, tocaEnviarRutas: tocaEnviarRutas, armarRutas: armarRutas, correoRuta: correoRuta,
     correoResumenRutas: correoResumenRutas, fechaDeCierre: fechaDeCierre, aplicarCierre: aplicarCierre,
     enteroNoNegativo: enteroNoNegativo, fechaLarga: fechaLarga
   };

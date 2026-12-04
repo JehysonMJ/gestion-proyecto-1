@@ -1,0 +1,8 @@
+id_cliente;nombre;tipo;correo;telefono;credito;limite_envases;estado_credito;motivo_suspension
+H101;Lucía Garza;HOGAR;{{CORREO+h101}};8130000101;NO;3;ACTIVO;
+H102;Raúl Peña;HOGAR;{{CORREO+h102}};8130000102;NO;2;ACTIVO;
+H103;Sofía Cantú;HOGAR;{{CORREO+h103}};8130000103;NO;4;ACTIVO;
+T101;Abarrotes La Única;TIENDA;{{CORREO+t101}};8140000101;SI;20;SUSPENDIDO;pago vencido (A-2001)
+T102;Miscelánea Peñita;TIENDA;{{CORREO+t102}};8140000102;SI;15;SUSPENDIDO;debe 3 envase(s)
+T103;Súper Doña Mari;TIENDA;{{CORREO+t103}};8140000103;SI;30;ACTIVO;
+T104;Tendajón El Nuevo;TIENDA;;8140000104;SI;10;ACTIVO;

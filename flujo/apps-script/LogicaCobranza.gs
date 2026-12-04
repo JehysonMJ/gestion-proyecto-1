@@ -14,6 +14,15 @@ function leerMonto(v) {
   return n > 0 ? n : NaN;
 }
 
+/**
+ * SC-01: ¿ya toca enviar los estados de cuenta desde el ciclo de 10 min?
+ * Lunes a partir de las 08:00, una sola vez por día (ultimoEnvio = fecha del último envío).
+ * Como el ciclo corre cada 10 min, salen entre 08:00 y 08:10 (criterio del RF12: 08:00 ± 15 min).
+ */
+function tocaEstadosDeCuenta(hoy, horaStr, ultimoEnvio) {
+  return diaSemana(hoy) === 1 && String(horaStr) >= '08:00' && String(ultimoEnvio || '') !== hoy;
+}
+
 function redondear2(n) { return Math.round(n * 100) / 100; }
 function pesos(n) {
   var p = redondear2(Number(n) || 0).toFixed(2).split('.');
@@ -201,7 +210,7 @@ function reporteContadora(ctx) {
 /* Para pruebas con Node (en Apps Script no existe `module`). */
 if (typeof module !== 'undefined') {
   module.exports = {
-    leerMonto: leerMonto, conciliarPagos: conciliarPagos, evaluarCartera: evaluarCartera,
+    leerMonto: leerMonto, tocaEstadosDeCuenta: tocaEstadosDeCuenta, conciliarPagos: conciliarPagos, evaluarCartera: evaluarCartera,
     estadoDeCuenta: estadoDeCuenta, reporteDueno: reporteDueno, reporteContadora: reporteContadora, pesos: pesos
   };
 }

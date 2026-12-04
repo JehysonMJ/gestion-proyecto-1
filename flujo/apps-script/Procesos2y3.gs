@@ -38,7 +38,12 @@ function enviarRutas_(silencioso) {
       direcciones: leer_(HOJAS.DIRECCIONES), clientes: leer_(HOJAS.CLIENTES)
     });
     if (!res.total) {
-      if (!silencioso) bitacora_('Rutas', 'Sin pedidos', 'No hay pedidos ASIGNADO para el ' + fecha);
+      if (!silencioso) {
+        var yaEnviados = pedidos.filter(function (p) { return String(p.fecha_entrega) === fecha && String(p.estado) === 'EN_RUTA'; }).length;
+        bitacora_('Rutas', yaEnviados ? 'Respaldo 19:00' : 'Sin pedidos',
+                  yaEnviados ? 'Las rutas del ' + fecha + ' ya se habían enviado desde el ciclo (' + yaEnviados + ' pedido(s) EN_RUTA)'
+                             : 'No hay pedidos ASIGNADO para el ' + fecha);
+      }
       return;
     }
 
@@ -178,7 +183,7 @@ function actualizarCredito_(origen) {
     var cambios = {}, texto = [];
     ev.forEach(function (x) {
       cambios[x.id_cliente] = { estado_credito: x.ahora, motivo_suspension: x.motivo };
-      if (x.cambio) texto.push(x.id_cliente + ' ' + x.antes + ' → ' + x.ahora + (x.motivo ? ' (' + x.motivo + ')' : ''));
+      if (x.cambio) texto.push(x.id_cliente + ' ' + x.antes + ' → ' + x.ahora + (x.motivo ? ': ' + x.motivo : ''));
     });
     actualizarPorId_(HOJAS.CLIENTES, 'id_cliente', cambios);
     if (texto.length) bitacora_('Cobranza', 'Crédito actualizado (' + origen + ')', texto.join('; '));
@@ -215,10 +220,23 @@ function enviarReportes_() {
   bitacora_('Reportes', 'Reportes diarios', 'Enviados a: ' + (enviados.join(', ') || 'nadie (faltan correos en Config)'));
 }
 
-/** Lunes 08:00 — Estado de cuenta a cada tienda a crédito. (Paquete 5.3, RF12) */
+/**
+ * Lunes 08:00 (respaldo) — Estado de cuenta a cada tienda a crédito. (Paquete 5.3, RF12)
+ * Desde la SC-01 lo envía primero el ciclo de 10 min (08:00–08:10). Si ya salió hoy, el respaldo no lo repite.
+ */
 function estadosDeCuenta() {
+  estadosDeCuenta_(false);
+}
+
+/** @param {boolean} forzar true en MODO=PRUEBA: se envía aunque ya haya salido ese día (ensayos repetidos). */
+function estadosDeCuenta_(forzar) {
   var cfg = config_();
   var hoy = ahora_(cfg).hoy;
+  var props = PropertiesService.getScriptProperties();
+  if (!forzar && props.getProperty('ULTIMO_ESTADO_CUENTA') === hoy) {
+    bitacora_('Cobranza', 'Respaldo lunes 08:00', 'Los estados de cuenta del ' + hoy + ' ya se habían enviado desde el ciclo');
+    return;
+  }
   var datos = { facturas: leer_(HOJAS.FACTURAS), pagos: leer_(HOJAS.PAGOS), saldos: leer_(HOJAS.SALDO_ENVASES),
                 hoy: hoy, diasCredito: Number(cfg.DIAS_CREDITO) || 15 };
   var enviados = [], sinCorreo = [];
@@ -230,6 +248,7 @@ function estadosDeCuenta() {
     enviados.push(c.id_cliente);
   });
   sinCorreo.forEach(function (id) { excepcion_('Cobranza', 'ESTADO_CUENTA', id, 'La tienda ' + id + ' no tiene correo: no recibió su estado de cuenta'); });
+  props.setProperty('ULTIMO_ESTADO_CUENTA', hoy);
   bitacora_('Cobranza', 'Estados de cuenta', enviados.length + ' enviado(s): ' + enviados.join(', ') +
             (sinCorreo.length ? '; sin correo: ' + sinCorreo.join(', ') : '') + '. Cuota de correo restante hoy: ' + MailApp.getRemainingDailyQuota());
 }

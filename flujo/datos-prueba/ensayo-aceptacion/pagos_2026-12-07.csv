@@ -1,0 +1,6 @@
+﻿id_pago;fecha;id_cliente;referencia;monto;folio
+P-01;07/12/2026;T101;Transferencia A-2001;1800;
+P-02;07/12/2026;T103;SPEI 55;600;
+P-03;07/12/2026;T102;Depósito;500;A-2003
+P-04;07/12/2026;T103;Pago;1234;
+P-01;07/12/2026;T101;Transferencia A-2001;1800;

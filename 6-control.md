@@ -77,9 +77,9 @@ Ningún cambio del cliente se acepta ni se rechaza sin una solicitud de cambio p
 
 | ID | Fecha | Lo pidió | Qué se pide | Decisión del cliente | Horas | Costo para el cliente |
 |---|---|---|---|---|---:|---:|
-| SC-01 | 3 dic 2026 | La consultora, a partir del riesgo R07 | Asegurar las horas de envío que firmó el cliente: rutas entre 19:00 y 19:10 (RF08) y estado de cuenta del lunes entre 08:00 y 08:15 (RF12) | *Pendiente: se presenta en la Revisión 2* | 1.67 (reserva) | $0.00 |
+| SC-01 | 3 dic 2026 | La consultora, a partir del riesgo R07 | Asegurar las horas de envío que firmó el cliente: rutas entre 19:00 y 19:10 (RF08) y estado de cuenta del lunes entre 08:00 y 08:15 (RF12) | **Aprobada** (alternativa C) en la Revisión 2, 3 dic 2026 | 1.67 (reserva) | $0.00 |
 
-En la Revisión 2 el cliente no pidió cambios. La solicitud SC-01 la origina la consultora: al construir el Proceso 2 se encontró que la plataforma no garantiza un criterio de aceptación firmado (riesgo R07), y cambiar cómo se cumple ese criterio requiere la aprobación del cliente (cláusula octava del contrato). El flujo no se toca hasta tener su decisión.
+En la Revisión 2 el cliente no pidió cambios. La solicitud SC-01 la origina la consultora: al construir el Proceso 2 se encontró que la plataforma no garantiza un criterio de aceptación firmado (riesgo R07), y cambiar cómo se cumple ese criterio requiere la aprobación del cliente (cláusula octava del contrato). El flujo no se tocó hasta tener su decisión: el cliente la aprobó en la Revisión 2 y se implementó en la versión 0.7 del flujo (`flujo/versiones.md`).
 
 ### SC-01 · Hora de envío de las rutas (RF08) y del estado de cuenta (RF12)
 
@@ -96,6 +96,7 @@ En la Revisión 2 el cliente no pidió cambios. La solicitud SC-01 la origina la
 | **Conflicto entre interesados** | No toca lo acordado en el acta. Favorece al jefe de reparto (ruta a tiempo) y a la contadora (las tiendas reciben su estado de cuenta temprano el lunes). El dueño no se ve afectado |
 | **Alternativas** | **A) Relajar los criterios** (rutas entre 18:45 y 19:15, estado de cuenta entre 8:00 y 9:00): 0 h; el cliente acepta criterios más débiles. **B) Adelantar los disparadores** (18:50 y 07:50): 0.25 h; los correos pueden llegar antes de la hora pedida. **C) Enviar desde el ciclo de 10 minutos:** a partir de las 19:00 el primer ciclo que encuentre pedidos `ASIGNADO` para mañana envía las rutas (19:00–19:10), y el lunes a partir de las 08:00 el primer ciclo envía los estados de cuenta si no se han enviado esa semana (08:00–08:10); 1.67 h. **D) No hacer nada:** 0 h; el RF08 o el RF12 pueden fallar cualquier día, incluida la prueba de aceptación |
 | **Recomendación** | **C.** Cumple el criterio original sin pedirle al cliente que acepte menos, cuesta $0 al cliente y a la operación, y elimina un riesgo de la prueba de aceptación. Los disparadores de las 19:00 y del lunes a las 08:00 se conservan como respaldo |
-| **Decisión del cliente** | *Se llena después de la Revisión 2 con lo que decida el cliente.* Aprobada / Rechazada / Aprobada con cambios · fecha |
+| **Decisión del cliente** | **Aprobada, alternativa C**, por el docente en su papel de cliente, en la Revisión 2 (jueves 3 de diciembre de 2026) |
+| **Qué se actualizó** | Flujo v0.7: `cicloEntradas` envía las rutas desde las 19:00 y los estados de cuenta el lunes desde las 08:00, una vez; los disparadores de las 19:00 y del lunes quedan de respaldo y no repiten el envío. 2 pruebas nuevas (82 en total). `5-riesgos.md` (R07 baja a 3) |
 
 Cualquier otra solicitud de cambio usa el mismo formato.
