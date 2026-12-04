@@ -35,7 +35,35 @@ El cálculo es reproducible: `python herramientas/valor_ganado.py "Revisión 2"`
 | **Revisión 0** · 30 nov 2026 | $1,108.33 | $1,108.33 | $700.00 | 1.00 | 1.58 | El acta se cerró en 2 h contra 3.17 planeadas. Al corriente. Se mantiene el orden del cronograma |
 | **Revisión 1** · 2 dic 2026 | $9,858.33 | $9,858.33 | $4,900.00 | 1.00 | 2.01 | Al corriente (SPI 1.00) y gastando la mitad de lo planeado (CPI 2.01). El CPI tan alto indica que las estimaciones de los paquetes de planeación eran holgadas, no que el proyecto vaya a costar la mitad: el EAC de $15,830.77 no se usa todavía porque faltan los paquetes de código, que son los más inciertos. Se aplica la regla de R03: el tiempo ganado se usa en la ruta crítica (Procesos 2 y 3) |
 | **Revisión 2** · 4 dic 2026 | $18,929.17 | $23,566.67 | $15,050.00 | 1.24 | 1.57 | **Adelantados 24 %:** además de lo planeado, ya están terminados 5.1, 5.2 y 6.1, que tocaban hasta la entrega (todo el Proceso 3 menos el estado de cuenta). **Bajo presupuesto, pero el margen se cierra:** el CPI bajó de 2.01 a 1.57 porque los paquetes de código consumieron casi lo estimado (3.4: 5 h de 6; 5.1: 5 de 6; 4.1 y 4.2: 4 de 4.17). El EAC de $20,339.85 queda dentro del precio cotizado de $30,800. **Qué hacemos:** el tiempo ganado se usa en (1) la solicitud de cambio SC-01, contra la reserva de 7 h, y (2) un ensayo completo de la prueba de aceptación en modo prueba (6.2 y 7.1), para atacar el riesgo R01 antes del lunes |
-| **Entrega** · 7 dic 2026 | $31,850.00 | | | | | |
+| **Entrega** · corte 3 dic 2026 | $31,850.00 | $31,091.67 | $20,825.00 | 0.98 | 1.49 | **Prácticamente terminados:** 22 de 23 paquetes cerrados; el SPI de 0.98 se debe solo a que falta el video (7.2, $758.33), que se graba antes de la entrega. **Bajo presupuesto:** 59.5 h reales contra 88.83 h presupuestadas para lo terminado; el EAC de $21,332.93 queda $9,467 por debajo del precio cotizado ($30,800), y la reserva de 7 h cubrió la SC-01 y las correcciones v0.4 y v0.8. **Qué hacemos:** grabar el video, firmar el acta y no tocar el flujo antes de la prueba de aceptación salvo por una excepción del cliente |
+
+**Detalle de la entrega (corte del 3 de diciembre):** 22 paquetes cerrados con 59.5 horas reales. Solo falta el 7.2 (video).
+
+| Paquete | Nombre | Presupuesto (E × $350) | ¿Debía estar en esta revisión? | Estado | Horas reales | VG |
+|---|---|---:|:---:|---|---:|---:|
+| 1.1 | Acta e interesados | $1,108.33 | Sí | Done | 2 | $1,108.33 |
+| 1.2 | Requisitos, EDT y criterios | $1,458.33 | Sí | Done | 2 | $1,458.33 |
+| 1.4 | Herramientas y arquitectura | $1,750.00 | Sí | Done | 2 | $1,750.00 |
+| 1.3 | PERT, ruta crítica y presupuestos | $1,458.33 | Sí | Done | 2 | $1,458.33 |
+| 2.1 | Modelo de datos y datos de prueba | $1,458.33 | Sí | Done | 2 | $1,458.33 |
+| 2.2 | Instalador y disparadores | $1,516.67 | Sí | Done | 2 | $1,516.67 |
+| 3.1 | Ingesta por formulario | $1,108.33 | Sí | Done | 2 | $1,108.33 |
+| 3.4 | Validación, crédito, ruta y duplicados | $2,100.00 | Sí | Done | 5 | $2,100.00 |
+| 3.2 | Ingesta por correo | $1,458.33 | Sí | Done | 2.5 | $1,458.33 |
+| 3.3 | Ingesta por CSV | $1,108.33 | Sí | Done | 1.5 | $1,108.33 |
+| 4.1 | Rutas de las 19:00 | $1,458.33 | Sí | Done | 4 | $1,458.33 |
+| 4.2 | Cierre y saldo de envases | $1,458.33 | Sí | Done | 4 | $1,458.33 |
+| 5.1 | Conciliación de pagos y facturas | $2,100.00 | Sí | Done | 5 | $2,100.00 |
+| 5.2 | Suspensión y reactivación de crédito | $1,458.33 | Sí | Done | 3 | $1,458.33 |
+| 5.3 | Estado de cuenta semanal | $1,458.33 | Sí | Done | 3 | $1,458.33 |
+| 6.1 | Reportes a los 3 interesados | $1,458.33 | Sí | Done | 3 | $1,458.33 |
+| 6.2 | Modo prueba | $700.00 | Sí | Done | 2 | $700.00 |
+| 1.5 | Registro de riesgos | $1,108.33 | Sí | Done | 1 | $1,108.33 |
+| 1.6 | Valor ganado y solicitud de cambio | $1,108.33 | Sí | Done | 2 | $1,108.33 |
+| 7.1 | Pruebas con datos normales y con errores | $2,100.00 | Sí | Done | 5 | $2,100.00 |
+| 7.2 | Video de 3 minutos | $758.33 | Sí | Todo | 0 |  |
+| 7.3 | Documentación de /flujo y README | $700.00 | Sí | Done | 1.5 | $700.00 |
+| 1.7 | Cierre: indicadores, ROI, lecciones y acta | $1,458.33 | Sí | Done | 3 | $1,458.33 |
 
 **Detalle de la Revisión 2:** 16 paquetes cerrados con 43 horas reales (registradas en el tablero el 3 de diciembre). La 4.2 cuenta completa en el VG porque se cerró completa, pero el plan solo pedía la mitad.
 
