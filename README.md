@@ -5,7 +5,7 @@
 **Consultora:** Garza Consultores en Automatización  
 **Cliente:** Purificadora Agua Clara del Norte (ficticia), con reparto a domicilio y a tiendas  
 **Responsable:** Jehyson Martinez Jimenez (proyecto individual: líder y control)  
-**Video de los 3 procesos (3 min):** _[liga pendiente]_  
+**Video de los 3 procesos (3 min):** [ver en Google Drive](https://drive.google.com/file/d/1g_sYkfxUSaaIWnk1rQK-V19WnbRA8SkR/view?usp=sharing)  
 **Tablero:** [GitHub Projects](https://github.com/users/JehysonMJ/projects) · **Estado:** flujo v0.8 corriendo en Google Apps Script; 17 de 18 requisitos probados en la nube  
 
 ## Los 3 procesos encadenados  
