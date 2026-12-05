@@ -62,8 +62,16 @@ quadrantChart
 
 ## 4. Riesgo activado por el docente
 
-*Se llena cuando el docente active uno de los riesgos de este registro (entre la Revisión 2 y la Entrega).*
+Al 4 de diciembre de 2026, el docente **no ha activado** ningún riesgo de este registro. Si lo activa antes de la entrega, se registra en esta tabla.
 
 | Fecha y hora | Riesgo activado | Qué pasó | Respuesta aplicada | Resultado | Costo en horas |
 |---|---|---|---|---|---:|
-| | | | | | |
+| — | Ninguno al 4 dic 2026 | — | — | — | 0 |
+
+Mientras tanto, **tres riesgos del registro sí ocurrieron por sí solos** y se respondieron con el plan que ya tenían (sección 3):
+
+| Riesgo | Qué pasó | Respuesta | Resultado | Horas |
+|---|---|---|---|---:|
+| R06 · Sheets convierte datos | `18:30` se habría leído como 1899-12-30, y faltaba un permiso del manifiesto | Flujo v0.4 antes de la primera instalación | La hora de corte se lee bien en la nube (P05) | 1.50 |
+| R07 · Ventana de los disparadores | Los disparadores corren dentro de una ventana de ± 15 min (cobranza a las 7:38) | Solicitud de cambio SC-01, aprobada | Rutas entre 19:00 y 19:10, estados de cuenta entre 08:00 y 08:10 | 1.67 |
+| R01 · Hora de la prueba | El primer ensayo, de noche, mandó los pedidos dos días adelante | Flujo v0.8 (`HORA_OPERACION`) y segundo ensayo | La cadena completa pasa en 42 s | 0.50 |

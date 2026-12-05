@@ -1,7 +1,7 @@
 # Misión 2. Alcance
 
 **Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
-**Versión:** 1.0 · 1 de diciembre de 2026 · Línea base del alcance (cualquier cambio requiere una solicitud de cambio en `6-control.md`)
+**Versión:** 1.1 · 4 de diciembre de 2026 · Línea base del alcance con la SC-01 aprobada (cualquier cambio requiere una solicitud de cambio en `6-control.md`)
 
 ## 1. Requisitos funcionales (MoSCoW)
 
@@ -99,3 +99,10 @@ flowchart TD
 | 5.1–5.3 | Proceso 3 | RF10–RF12 pasan |
 | 6.1–6.2 | Reportes y modo prueba | RF13–RF14 pasan |
 | 7.1–7.3 | Pruebas, video y docs | Tabla de pruebas en `8-cierre.md`, video de 3 min y README |
+
+## 4. Cambios aprobados
+
+| Solicitud | Fecha | Qué cambia en el alcance | Requisitos | Paquetes de la EDT |
+|---|---|---|---|---|
+| [SC-01](6-control.md) · aprobada, alternativa C | 3 dic 2026 | **Cómo** se cumplen las horas de envío: el ciclo de 10 minutos envía las rutas desde las 19:00 y los estados de cuenta el lunes desde las 08:00; los disparadores de las 19:00 y del lunes quedan de respaldo. No se agrega ni se quita ningún requisito, y los criterios "se cumple si…" del RF08 (19:00 ± 10 min) y del RF12 (08:00 ± 15 min) **no cambian** | RF08, RF12 | No se agregan paquetes. El trabajo (E = 1.67 h) se suma a 4.1 y 5.3 y se paga con la reserva de contingencia (`3-cronograma.md`, sección 6) |
+

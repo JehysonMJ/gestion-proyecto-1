@@ -1,7 +1,7 @@
 # Misión 3. Cronograma y costos
 
 **Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
-**Versión:** 1.0 · 1 de diciembre de 2026 · Línea base de tiempo y costo\
+**Versión:** 1.1 · 4 de diciembre de 2026 · Línea base de tiempo y costo, con la SC-01 aprobada\
 **Cálculo reproducible:** [`herramientas/pert.py`](herramientas/pert.py) (Python 3; `python3 herramientas/pert.py`)
 
 ## 1. Estimación de tres puntos (PERT)
@@ -239,3 +239,21 @@ Estas horas acumuladas son el **valor planeado (VP)** que se usará en `6-contro
 **Opción sin costo ($0 al mes):** el flujo corre igual en una cuenta gratuita de Gmail, que es la que se usa en la prueba de aceptación. El día más cargado usa la mitad de su cuota de correos, así que no hay margen para crecer. Se recomienda pasar a Workspace al entrar en producción.
 
 **Costo de operar un año** (para el retorno de inversión en `8-cierre.md`): $245.96 × 12 = **$2,951.52**.
+
+## 6. Cambios aprobados y uso de la reserva
+
+La SC-01 ([`6-control.md`](6-control.md)) no mueve ninguna fecha ni toca la ruta crítica: 4.1 ya estaba terminado y 5.3 no bloquea a otro paquete. Su costo sale de la reserva de contingencia de 7 h, así que el precio al cliente y el costo de operación no cambian.
+
+| Concepto | Horas | Costo para la consultora | Costo para el cliente | Reserva que queda |
+|---|---:|---:|---:|---:|
+| Reserva inicial | | | | 7.00 h |
+| Corrección v0.4 antes de subir a la nube (riesgo R06) | 1.50 | $525.00 | $0.00 | 5.50 h |
+| **SC-01** · envío desde el ciclo de 10 min (RF08 y RF12) | 1.67 | $583.33 | $0.00 | 3.83 h |
+| Corrección v0.8 del modo prueba (ensayo de aceptación, riesgo R01) | 0.50 | $175.00 | $0.00 | 3.33 h |
+
+| Presupuesto | Antes de la SC-01 | Después de la SC-01 |
+|---|---:|---:|
+| Precio al cliente (construcción) | $30,800.00 + IVA | $30,800.00 + IVA (sin cambio) |
+| Operación mensual | $245.96 | $245.96 (sin cambio: usa el mismo ciclo de 10 min) |
+| Fecha de entrega | Lunes 7 dic, 7:00 a.m. | Lunes 7 dic, 7:00 a.m. (sin cambio) |
+
