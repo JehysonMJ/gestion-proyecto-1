@@ -6,7 +6,7 @@
 **Cliente:** Purificadora Agua Clara del Norte (ficticia), con reparto a domicilio y a tiendas  
 **Responsable:** Jehyson Martinez Jimenez (proyecto individual: líder y control)  
 **Video de los 3 procesos (3 min):** [ver en Google Drive](https://drive.google.com/file/d/1g_sYkfxUSaaIWnk1rQK-V19WnbRA8SkR/view?usp=sharing)  
-**Tablero:** [GitHub Projects](https://github.com/users/JehysonMJ/projects) · **Estado:** flujo v0.8 corriendo en Google Apps Script; 17 de 18 requisitos probados en la nube  
+**Tablero:** [GitHub Projects](https://github.com/users/JehysonMJ/projects/6) · **Estado:** flujo v0.8 corriendo en Google Apps Script; 17 de 18 requisitos probados en la nube  
 
 ## Los 3 procesos encadenados  
 1. **Pedidos:** cada pedido que llega por correo o formulario se registra y se asigna a la ruta del día siguiente según la colonia.  

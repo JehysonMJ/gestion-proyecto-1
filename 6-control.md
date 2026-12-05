@@ -5,7 +5,7 @@
 
 ## 1. Tablero
 
-El trabajo se organiza en el tablero de GitHub Projects [`gestion-proyecto-1`](https://github.com/users/JehysonMJ/projects): **un issue por paquete de la EDT** (23 issues). Cada issue tiene responsable, estimación, hito (Revisión 0, Revisión 1, Revisión 2 o Entrega), estado (Todo, In Progress, Done) y el campo **Horas reales**, que se llena al cerrar el paquete.
+El trabajo se organiza en el tablero de GitHub Projects [`gestion-proyecto-1`](https://github.com/users/JehysonMJ/projects/6): **un issue por paquete de la EDT** (23 issues). Cada issue tiene responsable, estimación, hito (Revisión 0, Revisión 1, Revisión 2 o Entrega), estado (Todo, In Progress, Done) y el campo **Horas reales**, que se llena al cerrar el paquete.
 
 ## 2. Cómo se mide el valor ganado
 
