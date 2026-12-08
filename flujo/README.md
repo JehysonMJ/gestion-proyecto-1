@@ -11,7 +11,7 @@ Los 3 procesos corren en **Google Apps Script** (runtime V8) con Google Sheets, 
 | [`datos-prueba/`](datos-prueba/) | Datos inventados del caso, con casos de error y casos que activan las restricciones |  
 | [`datos-prueba/ensayo-aceptacion/`](datos-prueba/ensayo-aceptacion/) | Ensayo de la prueba de aceptación con datos nuevos estilo Excel, y su resultado en la nube |  
 | [`pruebas/`](pruebas/) | 99 pruebas automáticas que corren con Node.js, fuera de Google |  
-| [`versiones.md`](versiones.md) | Qué cambió en cada versión (v0.1 a v0.8) y por qué |  
+| [`versiones.md`](versiones.md) | Qué cambió en cada versión (v0.1 a v0.9) y por qué |  
 
 ## Código (`apps-script/`)  
 

@@ -248,7 +248,9 @@ function estadosDeCuenta_(forzar) {
     enviados.push(c.id_cliente);
   });
   sinCorreo.forEach(function (id) { excepcion_('Cobranza', 'ESTADO_CUENTA', id, 'La tienda ' + id + ' no tiene correo: no recibió su estado de cuenta'); });
-  props.setProperty('ULTIMO_ESTADO_CUENTA', hoy);
+  // Solo el envío real cuenta para "ya salió esta semana". En MODO=PRUEBA 'hoy' es una fecha simulada:
+  // si se guardara, el lunes real con esa fecha creería que ya se envió (pasó el lunes 7 dic, ver versión 0.9).
+  if (!forzar) props.setProperty('ULTIMO_ESTADO_CUENTA', hoy);
   bitacora_('Cobranza', 'Estados de cuenta', enviados.length + ' enviado(s): ' + enviados.join(', ') +
             (sinCorreo.length ? '; sin correo: ' + sinCorreo.join(', ') : '') + '. Cuota de correo restante hoy: ' + MailApp.getRemainingDailyQuota());
 }

@@ -1,7 +1,7 @@
 # Misión 8. Calidad y cierre
 
 **Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
-**Versión:** 1.0 · 3 de diciembre de 2026 · Flujo v0.8\
+**Versión:** 1.1 · 8 de diciembre de 2026 · Flujo v0.9\
 **Responsable:** Jehyson Martinez Jimenez · Garza Consultores en Automatización
 
 ## 1. Pruebas por requisito
@@ -21,7 +21,7 @@ Cada requisito de `2-alcance.md` se probó con su criterio "se cumple si…". La
 | P09 | RF09 · Cierre y saldo de envases | `cierre_2026-12-03.csv` (12 filas, 5 con error) | `prestados_nuevo = anterior + entregados − devueltos`; errores a excepciones | 2 dic 19:29:08: 7 aplicadas, 5 con error. H001 3, H002 1, H003 4, T003 20; filas con error sin cambio | ✔ |
 | P10 | RF10 · Conciliación | `pagos_2026-12-03.csv` (11 pagos, 8 que no cuadran) | Los que cuadran bajan su factura; los demás a excepciones; nada dos veces | 3 dic 08:09:33: 3 aplicados por $5,900 (F-1001 y F-1004 PAGADA, F-1002 PARCIAL) y 8 a excepciones | ✔ |
 | P11 | RF11 · Suspensión y reactivación | F-1001 vencida; después, su pago | SUSPENDIDO en menos de 24 h; ACTIVO al conciliar | 3 dic 07:38:22 "T001 ACTIVO → SUSPENDIDO"; 08:09:46 "T001 SUSPENDIDO → ACTIVO". Ensayo: T101 y T102 se reactivan (pago y devolución de envases) | ✔ |
-| P12 | RF12 · Estado de cuenta | Ensayo con `FECHA_OPERACION = 2026-12-07` | Cada tienda a crédito recibe facturas, pagos, saldo, vencimientos y envases | 3 dic 22:19:44: T101, T102 y T103 lo reciben; T104 (sin correo) a excepciones. El envío real del lunes a las 08:00 se ve por primera vez el 7 dic | ✔ |
+| P12 | RF12 · Estado de cuenta | Ensayo con `FECHA_OPERACION = 2026-12-07` | Cada tienda a crédito recibe facturas, pagos, saldo, vencimientos y envases | En modo prueba **pasa**: 3 dic 22:19:44, T101, T102 y T103 lo reciben y T104 (sin correo) va a excepciones. En el **lunes real 7 dic no salió**: el ensayo había guardado "ya enviado el 2026-12-07" con su fecha simulada. Corregido en el flujo v0.9 (el modo prueba ya no guarda esa marca); el siguiente lunes real es el 14 dic | Corregido |
 | P13 | RF13 · Reportes | Disparo de las 07:00 y ensayo | Dueño: cartera y garrafones; jefe: resumen de rutas; contadora: excepciones y conciliación | 3 dic 07:38:24: dueño ($1,500 vencido, 115 garrafones) y contadora; 2 dic 19:02: resumen al jefe; ensayo 22:19:46 otra vez a los tres | ✔ |
 | P14 | RF14 · Modo prueba | `MODO = PRUEBA`, `FECHA_OPERACION = 2026-12-07` | Entregas y vencimientos sobre esa fecha | Ensayo 1: **no pasa** (usaba la hora real; ver lecciones). Corregido en v0.8 con `HORA_OPERACION`. Ensayo 2: la cadena completa en 42 s, con todo lo esperado | ✔ |
 | P15 | RNF01 · Autónomo en la nube | Computadora del responsable apagada | La cadena llega sola al resultado | 2 dic: con la laptop apagada salieron las rutas (19:02) y se aplicó el cierre (19:29). 6 disparadores creados por `instalar()` (1 dic 08:23) | ✔ |
@@ -29,7 +29,7 @@ Cada requisito de `2-alcance.md` se probó con su criterio "se cumple si…". La
 | P17 | RNF03 · Seguridad | Búsqueda en el repositorio | Sin `password`, `token`, `apikey` ni correos reales; IDs en `PropertiesService` | 3 dic: 0 coincidencias en código y datos; los correos de prueba se escriben como `{{CORREO+alias}}`; ningún ID de Google en el código | ✔ |
 | P18 | RNF04 · Rendimiento y trazabilidad | Ensayo de aceptación | Ninguna corrida pasa de 60 s con 120 pedidos; cada lote en `Bitacora` | Ensayo 2: catálogos + 10 pedidos + rutas + cierre + pagos + crédito + estados de cuenta + reportes en **42 s**, todo en la `Bitacora`. **No se probó con 120 pedidos** | Parcial |
 
-**Resultado:** 17 de 18 requisitos pasan completos. El RNF04 pasa con el volumen de prueba, pero falta la corrida con 120 pedidos que pide su criterio.
+**Resultado:** 16 de 18 requisitos pasan completos. El RF12 pasa en modo prueba, pero falló en el primer lunes real (7 dic) por un error que ya se corrigió (v0.9) y que se confirma el lunes 14. El RNF04 pasa con el volumen de prueba, pero falta la corrida con 120 pedidos que pide su criterio.
 
 ## 2. Indicadores antes y después
 
@@ -73,6 +73,7 @@ ROI = (ahorro de un año − costo del año 1) / costo del año 1. Recuperación
 
 ### Qué riesgo no vimos venir
 - **El modo prueba usaba la hora real.** Teníamos identificado el riesgo R01 (que la prueba de las 7:00 a.m. no recorriera la cadena) y lo respondimos con la decisión D7, pero no previmos que un ensayo hecho **de noche** caería después de la hora de corte. El primer ensayo (3 dic, 22:00) mandó los pedidos dos días adelante, no salieron rutas y el cierre rechazó todo. Lo encontramos porque ensayamos antes de la entrega: se corrigió en 30 minutos (v0.8, `HORA_OPERACION`) y el segundo ensayo pasó completo en 42 s.
+- **El modo prueba ensuciaba un dato del modo normal.** Al terminar el ensayo, el flujo guardaba "estados de cuenta enviados el 2026-12-07" usando la fecha **simulada**. El lunes 7 real, el ciclo leyó esa marca, creyó que ya los había enviado y no mandó ninguno; el disparador de respaldo de las 8:40 dijo lo mismo. Lo vimos el 8 de diciembre revisando la `Bitacora` y Gmail. Se corrigió en una línea (v0.9). Lección: lo que se guarda durante una prueba no debe usarse en la operación real.
 - **La ventana de los disparadores también afectaba el estado de cuenta.** R07 solo consideraba las rutas de las 19:00. Al escribir la SC-01 vimos que el disparador del lunes podía salir a cualquier minuto entre las 8:00 y las 9:00, fuera del criterio del RF12. Entró en la misma solicitud de cambio.
 
 ### Qué haríamos distinto
@@ -91,19 +92,19 @@ ROI = (ahorro de un año − costo del año 1) / costo del año 1. Recuperación
 ### Lo entregado
 - Tres procesos encadenados que corren solos en Google Apps Script: **pedidos** (formulario, correo y CSV) → **rutas y envases** (rutas a las 19:00 y cierre con saldo de garrafones) → **cobranza** (conciliación, suspensión y reactivación de crédito, estado de cuenta semanal), con reportes al dueño, al jefe de reparto y a la contadora.
 - Repositorio [`gestion-proyecto-1`](https://github.com/JehysonMJ/gestion-proyecto-1): acta, alcance, cronograma y costos, herramientas y arquitectura, riesgos, control y cambios, este cierre, documentos comerciales e identidad visual.
-- Carpeta `/flujo`: diagrama, código (v0.8), formatos de entrada, datos de prueba, ensayo de aceptación, 99 pruebas automáticas y registro de versiones.
+- Carpeta `/flujo`: diagrama, código (v0.9), formatos de entrada, datos de prueba, ensayo de aceptación, 99 pruebas automáticas y registro de versiones.
 - Solicitud de cambio SC-01 aprobada e implementada.
 - Video de 3 minutos de los tres procesos corriendo solos (liga en el `README.md`).
 
 ### Criterios cumplidos
-- 17 de 18 requisitos pasan en la nube (sección 1); el RNF04 pasa con el volumen de prueba.
+- 16 de 18 requisitos pasan completos en la nube (sección 1); el RF12 está corregido (v0.9) y el RNF04 pasa con el volumen de prueba.
 - Restricciones del caso: varias direcciones por cliente (RF04) y bloqueo de crédito por pago vencido **o** envases adeudados (RF07 y RF11).
 - Costo de operación de $245.96 al mes, dentro del tope de $500.
 - Prueba de aceptación con datos del cliente: *(se llena el 7 de diciembre)*.
 
 ### Lo pendiente
 - Corrida de rendimiento con 120 pedidos (criterio completo del RNF04).
-- Primer envío real del estado de cuenta un lunes a las 08:00 (se probó en modo prueba).
+- Confirmar el envío real del estado de cuenta el lunes 14 de diciembre a las 08:00 (el del 7 de diciembre no salió; corregido en v0.9).
 - Al pasar a producción: contratar Google Workspace y el dominio, que paga directamente la purificadora (cláusula sexta del contrato).
 - Garantía de 30 días naturales a partir de la firma (cláusula décima).
 
