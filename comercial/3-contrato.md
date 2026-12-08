@@ -62,7 +62,7 @@ Leído el contrato y enteradas de su contenido y alcance, las partes lo firman e
 |---|---|  
 | <br><br>______________________________<br>**Sr. Mauricio Villarreal Treviño**<br>Director General<br>Purificadora Agua Clara del Norte, S.A. de C.V. | <br><br>______________________________<br>**Jehyson Martinez Jimenez**<br>Líder de proyecto<br>Garza Consultores en Automatización |  
 
-**Anexos:** A. Propuesta GCA-2026-001 ([`2-propuesta.md`](2-propuesta.md)) · B. Acta de constitución ([`1-acta.md`](../1-acta.md)) · C. Alcance ([`2-alcance.md`](../2-alcance.md))  
+**Anexos:** A. Propuesta GCA-2026-001 ([`2-propuesta.md`](2-propuesta.md)) · B. Acta de constitución ([`1-acta.md`](../documentos/1-acta.md)) · C. Alcance ([`2-alcance.md`](../documentos/2-alcance.md))  
 
 ---  
 *Documento elaborado para un ejercicio académico. Las empresas, personas, domicilios y datos son ficticios. No constituye asesoría legal.*  

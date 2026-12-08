@@ -40,7 +40,7 @@ flowchart LR
 | **2. Rutas y envases** | A las 19:00 envía a cada repartidor su ruta con clientes, direcciones, garrafones y cobros contra entrega. Al cierre actualiza el saldo de garrafones de cada cliente. | Repartidores: su ruta. Jefe de reparto: resumen de rutas |  
 | **3. Cobranza** | Concilia cada pago con su factura. Suspende el crédito de una tienda con un pago vencido o que debe envases, y lo reactiva cuando se pone al corriente. Cada lunes envía el estado de cuenta. | Tiendas: estado de cuenta. Dueño: cartera vencida y garrafones prestados |  
 
-**Reglas que acordamos para resolver el conflicto entre los interesados** (detalle en [`1-acta.md`](../1-acta.md)):  
+**Reglas que acordamos para resolver el conflicto entre los interesados** (detalle en [`1-acta.md`](../documentos/1-acta.md)):  
 - Las rutas no se optimizan: el flujo usa la tabla colonia → ruta que define el jefe de reparto.  
 - Bloqueo doble de crédito: pago vencido **o** envases adeudados.  
 - Un cobro solo baja la cartera si coincide con una factura. Lo que no cuadra va a excepciones.  
@@ -85,7 +85,7 @@ Nos colocamos por encima del mínimo para que el negocio sea sostenible y por de
 | IVA 16 % | | $4,928 |  
 | **Total** | | **$35,728** |  
 
-Las horas salen de la estructura de desglose del trabajo ([`2-alcance.md`](../2-alcance.md)). La estimación detallada con PERT estará en `3-cronograma.md`. El precio de esta propuesta es **fijo**: si nos tardamos más, es nuestro costo. Solo cambia si usted aprueba una solicitud de cambio.  
+Las horas salen de la estructura de desglose del trabajo ([`2-alcance.md`](../documentos/2-alcance.md)). La estimación detallada con PERT estará en `3-cronograma.md`. El precio de esta propuesta es **fijo**: si nos tardamos más, es nuestro costo. Solo cambia si usted aprueba una solicitud de cambio.  
 
 ### Forma de pago  
 

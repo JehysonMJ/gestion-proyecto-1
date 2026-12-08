@@ -122,7 +122,7 @@ El cálculo es reproducible: `python herramientas/valor_ganado.py "Revisión 2"`
 | 7.3 | Documentación de /flujo y README | $700.00 |  | Sin issue | 0 |  |
 | 1.7 | Cierre: indicadores, ROI, lecciones y acta | $1,458.33 |  | Sin issue | 0 |  |
 
-**Detalle de la Revisión 1:** 7 paquetes cerrados (1.1, 1.2, 1.3, 1.4, 2.1, 2.2 y 3.1), con 2 horas reales cada uno: 14 h × $350 = $4,900. VG = 28.17 h × $350. Horas en [`herramientas/horas.csv`](herramientas/horas.csv); se calcula con `python herramientas/valor_ganado.py "Revisión 1" --csv herramientas/horas.csv`.
+**Detalle de la Revisión 1:** 7 paquetes cerrados (1.1, 1.2, 1.3, 1.4, 2.1, 2.2 y 3.1), con 2 horas reales cada uno: 14 h × $350 = $4,900. VG = 28.17 h × $350. Horas en [`herramientas/horas.csv`](../herramientas/horas.csv); se calcula con `python herramientas/valor_ganado.py "Revisión 1" --csv herramientas/horas.csv`.
 
 **Detalle de la Revisión 0:** solo el issue 1.1 (Acta e interesados) estaba cerrado, con 2 horas reales. VG = 3.17 h × $350; CR = 2 h × $350.
 

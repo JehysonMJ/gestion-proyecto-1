@@ -138,7 +138,7 @@ flowchart LR
     GH[("GitHub<br/>gestion-proyecto-1/flujo")] -.->|clasp push y pull| GAS
 ```
 
-El detalle paso a paso de cada proceso (decisiones, excepciones y qué recibe cada interesado) está en [`flujo/diagrama.md`](flujo/diagrama.md).
+El detalle paso a paso de cada proceso (decisiones, excepciones y qué recibe cada interesado) está en [`flujo/diagrama.md`](../flujo/diagrama.md).
 
 ## 5. Decisiones de diseño
 

@@ -2,7 +2,7 @@
 
 **Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
 **Versión:** 1.1 · 4 de diciembre de 2026 · Línea base de tiempo y costo, con la SC-01 aprobada\
-**Cálculo reproducible:** [`herramientas/pert.py`](herramientas/pert.py) (Python 3; `python3 herramientas/pert.py`)
+**Cálculo reproducible:** [`herramientas/pert.py`](../herramientas/pert.py) (Python 3; `python3 herramientas/pert.py`)
 
 ## 1. Estimación de tres puntos (PERT)
 
@@ -204,7 +204,7 @@ Estas horas acumuladas son el **valor planeado (VP)** que se usará en `6-contro
 | Horas esperadas con PERT (suma de E) | 91.00 | $350 | $31,850.00 |
 | **Reserva de contingencia** (absorbe la consultora por precio fijo) | 7 | $350 | $2,450.00 |
 
-**Por qué el precio va con 88 h y no con 91:** la propuesta comercial ([`comercial/2-propuesta.md`](comercial/2-propuesta.md)) se cotizó con el valor más probable de cada paquete, porque es un precio fijo y el cliente no paga los sobrecostos. Con PERT, la probabilidad de terminar en 88 h o menos es solo del **12 %** (z = −1.18, σ total = 2.54 h). Por eso la consultora guarda una reserva interna de **7 horas**: con 95 h la probabilidad de terminar es del **94 %**. Si se usa la reserva, la ganancia baja, pero el precio al cliente no cambia. Las horas reales se comparan contra este plan en `6-control.md`.
+**Por qué el precio va con 88 h y no con 91:** la propuesta comercial ([`comercial/2-propuesta.md`](../comercial/2-propuesta.md)) se cotizó con el valor más probable de cada paquete, porque es un precio fijo y el cliente no paga los sobrecostos. Con PERT, la probabilidad de terminar en 88 h o menos es solo del **12 %** (z = −1.18, σ total = 2.54 h). Por eso la consultora guarda una reserva interna de **7 horas**: con 95 h la probabilidad de terminar es del **94 %**. Si se usa la reserva, la ganancia baja, pero el precio al cliente no cambia. Las horas reales se comparan contra este plan en `6-control.md`.
 
 ## 5. Presupuesto de operación mensual
 
