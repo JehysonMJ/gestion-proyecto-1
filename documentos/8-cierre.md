@@ -107,13 +107,15 @@ ROI = (ahorro de un año − costo del año 1) / costo del año 1. Recuperación
 - Al pasar a producción: contratar Google Workspace y el dominio, que paga directamente la purificadora (cláusula sexta del contrato).
 - Garantía de 30 días naturales a partir de la firma (cláusula décima).
 
-### Resultado de la prueba de aceptación
+### Resultado de la revisión del cliente
 
-| Proceso | Datos del cliente | Llegó solo hasta el final | Resultado correcto | Observaciones |
+El cliente decidió aceptar revisando el repositorio, sin prueba con datos propios (SC-03). Cada proceso lleva la evidencia de que corrió solo en la nube con datos que no había visto; las dos últimas columnas las llena el cliente.
+
+| Proceso | Evidencia en el repositorio | Llegó solo hasta el final | Resultado correcto | Observaciones |
 |---|---|:---:|:---:|---|
-| 1. Pedidos | | | | |
-| 2. Rutas y envases | | | | |
-| 3. Cobranza | | | | |
+| 1. Pedidos | Ensayo de aceptación (3 dic): 10 pedidos nuevos, 6 asignados, 3 con error y 1 duplicado, como se esperaba. Corrida de 120 pedidos (11 dic): 120 asignados en 8 s. Pruebas P01–P07 | | | |
+| 2. Rutas y envases | Rutas reales del 2 dic a las 19:02 y cierre a las 19:29; ensayo: rutas, cierre y saldo de garrafones. Pruebas P08–P09 | | | |
+| 3. Cobranza | Suspensión de T001 (3 dic 07:38), conciliación y reactivación (08:09); ensayo: pagos, crédito, estados de cuenta y reportes. Pruebas P10–P13 | | | |
 
 **Decisión del cliente:** ☐ Aceptado ☐ Aceptado con observaciones ☐ No aceptado
 
