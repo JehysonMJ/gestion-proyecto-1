@@ -13,3 +13,5 @@ Comprueba el criterio del RNF04: con **120 pedidos**, ninguna corrida pasa de 60
 4. Regresa a `MODO = NORMAL` y ejecuta `reiniciarMovimientos()` para quitar los 120 pedidos de prueba.
 
 Resultado esperado (calculado fuera de Google con la misma lógica): 120 asignados en 6 rutas (R1 30, R2 15, R3 30, R4 15, R5 15, R6 15).
+
+**Resultado en la nube (11 dic 2026):** `Bitacora` 11:29:04 "Carga rutas.csv" → 11:29:08 "120 recibido(s): 120 asignado(s), 0 con error, 0 duplicado(s)" → 11:29:12 "6 ruta(s), 120 pedido(s) para el 2027-01-05". **8 segundos** del primer al último registro, muy por debajo de los 60 s. Llegaron los 6 correos de ruta y el resumen al jefe de reparto. Después se regresó a `MODO = NORMAL`.

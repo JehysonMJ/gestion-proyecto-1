@@ -27,9 +27,9 @@ Cada requisito de `2-alcance.md` se probó con su criterio "se cumple si…". La
 | P15 | RNF01 · Autónomo en la nube | Computadora del responsable apagada | La cadena llega sola al resultado | 2 dic: con la laptop apagada salieron las rutas (19:02) y se aplicó el cierre (19:29). 6 disparadores creados por `instalar()` (1 dic 08:23) | ✔ |
 | P16 | RNF02 · Costo ≤ $500 al mes | Precios del 1 dic y consumo real | ≤ $500 y consumo por debajo de las cuotas | $245.96 al mes calculado (producción). Real durante el proyecto: $0 (Gmail gratuito). Día con más correos (3 dic: reportes de las 07:00 y dos ensayos): ≈ 17 de 100 | ✔ |
 | P17 | RNF03 · Seguridad | Búsqueda en el repositorio | Sin `password`, `token`, `apikey` ni correos reales; IDs en `PropertiesService` | 3 dic: 0 coincidencias en código y datos; los correos de prueba se escriben como `{{CORREO+alias}}`; ningún ID de Google en el código | ✔ |
-| P18 | RNF04 · Rendimiento y trazabilidad | Ensayo de aceptación | Ninguna corrida pasa de 60 s con 120 pedidos; cada lote en `Bitacora` | Ensayo 2: catálogos + 10 pedidos + rutas + cierre + pagos + crédito + estados de cuenta + reportes en **42 s**, todo en la `Bitacora`. **No se probó con 120 pedidos** | Parcial |
+| P18 | RNF04 · Rendimiento y trazabilidad | Ensayo de aceptación y `datos-prueba/rendimiento/` (120 pedidos) | Ninguna corrida pasa de 60 s con 120 pedidos; cada lote en `Bitacora` | Ensayo 2: catálogos + 10 pedidos + rutas + cierre + pagos + crédito + estados de cuenta + reportes en **42 s**, todo en la `Bitacora`. **Corrida de 120 pedidos** (11 dic, modo prueba, fecha 2027-01-04): 11:29:04 carga de rutas → 11:29:08 "120 recibido(s): 120 asignado(s), 0 con error, 0 duplicado(s)" → 11:29:12 "6 ruta(s), 120 pedido(s)": **8 s** del primer al último registro; llegaron los 6 correos de ruta y el resumen al jefe | Pasa |
 
-**Resultado:** 16 de 18 requisitos pasan completos. El RF12 pasa en modo prueba, pero falló en el primer lunes real (7 dic) por un error que ya se corrigió (v0.9) y que se confirma el lunes 14. El RNF04 pasa con el volumen de prueba, pero falta la corrida con 120 pedidos que pide su criterio.
+**Resultado:** 17 de 18 requisitos pasan completos. El RF12 pasa en modo prueba, pero falló en el primer lunes real (7 dic) por un error que ya se corrigió (v0.9) y que se confirma el lunes 14 a las 08:00. El RNF04 pasa desde el 11 de diciembre con la corrida de 120 pedidos.
 
 ## 2. Indicadores antes y después
 
@@ -97,13 +97,12 @@ ROI = (ahorro de un año − costo del año 1) / costo del año 1. Recuperación
 - Video de 3 minutos de los tres procesos corriendo solos (liga en el `README.md`).
 
 ### Criterios cumplidos
-- 16 de 18 requisitos pasan completos en la nube (sección 1); el RF12 está corregido (v0.9) y el RNF04 pasa con el volumen de prueba.
+- 17 de 18 requisitos pasan completos en la nube (sección 1); el RF12 está corregido (v0.9) y se confirma el lunes 14.
 - Restricciones del caso: varias direcciones por cliente (RF04) y bloqueo de crédito por pago vencido **o** envases adeudados (RF07 y RF11).
 - Costo de operación de $245.96 al mes, dentro del tope de $500.
 - Prueba de aceptación con datos del cliente: *(se llena el 14 de diciembre)*.
 
 ### Lo pendiente
-- Corrida de rendimiento con 120 pedidos (criterio completo del RNF04).
 - Confirmar el envío real del estado de cuenta el lunes 14 de diciembre a las 08:00 (el del 7 de diciembre no salió; corregido en v0.9).
 - Al pasar a producción: contratar Google Workspace y el dominio, que paga directamente la purificadora (cláusula sexta del contrato).
 - Garantía de 30 días naturales a partir de la firma (cláusula décima).
