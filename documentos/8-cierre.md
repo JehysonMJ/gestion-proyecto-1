@@ -87,20 +87,20 @@ ROI = (ahorro de un año − costo del año 1) / costo del año 1. Recuperación
 
 **Proyecto:** Automatización de pedidos, rutas y envases, y cobranza\
 **Cliente:** Purificadora Agua Clara del Norte, S.A. de C.V. · **Consultora:** Garza Consultores en Automatización\
-**Contrato:** GCA-2026-001 · **Fecha de la prueba de aceptación:** lunes 14 de diciembre de 2026 (la fecha original era el lunes 7; el cliente la movió, SC-02)
+**Contrato:** GCA-2026-001 · **Fecha de entrega:** lunes 14 de diciembre de 2026 (la fecha original era el lunes 7; el cliente la movió, SC-02) · **Forma de aceptación:** revisión del repositorio por el cliente (SC-03)
 
 ### Lo entregado
 - Tres procesos encadenados que corren solos en Google Apps Script: **pedidos** (formulario, correo y CSV) → **rutas y envases** (rutas a las 19:00 y cierre con saldo de garrafones) → **cobranza** (conciliación, suspensión y reactivación de crédito, estado de cuenta semanal), con reportes al dueño, al jefe de reparto y a la contadora.
 - Repositorio [`gestion-proyecto-1`](https://github.com/JehysonMJ/gestion-proyecto-1): acta, alcance, cronograma y costos, herramientas y arquitectura, riesgos, control y cambios, este cierre, documentos comerciales e identidad visual.
 - Carpeta `/flujo`: diagrama, código (v1.0), formatos de entrada, datos de prueba, ensayo de aceptación, 103 pruebas automáticas y registro de versiones.
-- Solicitud de cambio SC-01 aprobada e implementada.
+- Solicitudes de cambio: SC-01 aprobada e implementada; SC-02 (nueva fecha) y SC-03 (aceptación por revisión del repositorio), ambas pedidas por el cliente sin costo.
 - Video de 3 minutos de los tres procesos corriendo solos (liga en el `README.md`).
 
 ### Criterios cumplidos
 - 17 de 18 requisitos pasan completos en la nube (sección 1); el RF12 está corregido (v0.9) y se confirma el lunes 14.
 - Restricciones del caso: varias direcciones por cliente (RF04) y bloqueo de crédito por pago vencido **o** envases adeudados (RF07 y RF11).
 - Costo de operación de $245.96 al mes, dentro del tope de $500.
-- Prueba de aceptación con datos del cliente: *(se llena el 14 de diciembre)*.
+- Funcionamiento con datos nuevos: el cliente decidió no entregar datos propios y revisar el repositorio (SC-03). La evidencia equivalente es el ensayo de aceptación con datos que el flujo no había visto (3 dic, cadena completa en 42 s) y la corrida de 120 pedidos (11 dic, 8 s).
 
 ### Lo pendiente
 - Confirmar el envío real del estado de cuenta el lunes 14 de diciembre a las 08:00 (el del 7 de diciembre no salió; corregido en v0.9).

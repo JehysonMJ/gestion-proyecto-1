@@ -62,7 +62,7 @@ La purificadora registra pedidos a mano, arma las rutas en papel, no sabe cuánt
 | Revisión 2: riesgos, control y solicitud de cambio | Viernes 4 de diciembre de 2026 |
 | **Entrega y aceptación** | **Lunes 7 de diciembre de 2026, 7:00 a.m.** |
 
-> **Fechas reales** (los cambios se registran en [`6-control.md`](6-control.md), el acta no se reescribe): el cliente adelantó la Revisión 2 al **jueves 3 de diciembre** y movió la entrega y aceptación al **lunes 14 de diciembre de 2026** (SC-02).
+> **Fechas reales** (los cambios se registran en [`6-control.md`](6-control.md), el acta no se reescribe): el cliente adelantó la Revisión 2 al **jueves 3 de diciembre** y movió la entrega y aceptación al **lunes 14 de diciembre de 2026** (SC-02). Después decidió no entregar datos propios: la aceptación será revisando el repositorio (SC-03).
 
 ### Criterio de éxito
 En la prueba de aceptación, el cliente (docente) entrega datos que no se han visto, se dispara el proceso y nadie lo vuelve a tocar. Los tres procesos corren en la nube de principio a fin, cumplen las dos restricciones (envases retornables con bloqueo de crédito y varias direcciones por cliente) y producen el resultado correcto. Con eso el cliente firma el acta de aceptación.

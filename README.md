@@ -58,4 +58,4 @@ flowchart LR
 | 7. Producto | [documentos/7-producto.md](documentos/7-producto.md) |
 | 8. Calidad y cierre | [documentos/8-cierre.md](documentos/8-cierre.md) |
 
-**Estado:** flujo v1.0 corriendo en la nube; entrega y prueba de aceptación el **lunes 14 de diciembre de 2026** (el cliente la movió del lunes 7); 17 de 18 requisitos pasan completos (ver [`8-cierre.md`](documentos/8-cierre.md)).
+**Estado:** flujo v1.0 corriendo en la nube; entrega el **lunes 14 de diciembre de 2026** (el cliente la movió del lunes 7 y la aceptará revisando este repositorio); 17 de 18 requisitos pasan completos (ver [`8-cierre.md`](documentos/8-cierre.md)).

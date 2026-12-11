@@ -136,6 +136,7 @@ Ningún cambio del cliente se acepta ni se rechaza sin una solicitud de cambio p
 |---|---|---|---|---|---:|---:|
 | SC-01 | 3 dic 2026 | La consultora, a partir del riesgo R07 | Asegurar las horas de envío que firmó el cliente: rutas entre 19:00 y 19:10 (RF08) y estado de cuenta del lunes entre 08:00 y 08:15 (RF12) | **Aprobada** (alternativa C) en la Revisión 2, adelantada por el cliente al jueves 3 dic 2026 | 1.67 (reserva) | $0.00 |
 | SC-02 | 8 dic 2026 | El cliente (docente) | Mover la entrega y aceptación del lunes 7 al **lunes 14 de diciembre de 2026** | **Aceptada** por la consultora (no cambia alcance ni precio) | 0.00 | $0.00 |
+| SC-03 | 11 dic 2026 | El cliente (docente) | No hará la prueba con datos suyos: la aceptación será **revisando el repositorio tal como se entregue** el lunes 14 | **Aceptada** por la consultora | 0.00 | $0.00 |
 
 En la Revisión 2 el cliente no pidió cambios. La solicitud SC-01 la origina la consultora: al construir el Proceso 2 se encontró que la plataforma no garantiza un criterio de aceptación firmado (riesgo R07), y cambiar cómo se cumple ese criterio requiere la aprobación del cliente (cláusula octava del contrato). El flujo no se tocó hasta tener su decisión: el cliente la aprobó en la Revisión 2 y se implementó en la versión 0.7 del flujo (`flujo/versiones.md`).
 
@@ -167,6 +168,16 @@ En la Revisión 2 el cliente no pidió cambios. La solicitud SC-01 la origina la
 | **Impacto en costo** | $0 para el cliente. La consultora no agrega horas de construcción: el flujo ya estaba terminado. Los ajustes de la semana extra (v1.0: sinónimos de columnas, reinicio que conserva la `Bitacora`, reportes después del cierre en modo prueba; corrida de 120 pedidos) salen de la reserva de 3.08 h |
 | **Impacto en operación** | El flujo corre una semana más en la nube en modo normal: $0 (cuotas gratuitas). La `Bitacora` muestra reportes diarios a las 7:38 y rutas y cierres sin pedidos del 7 al 11 de diciembre |
 | **Riesgos** | A favor: el lunes 14 a las 08:00 se confirma en la nube la corrección v0.9 del estado de cuenta (P12). En contra: datos de pruebas viejas en las hojas; se limpian antes de la prueba con `reiniciarMovimientos()` (v1.0) |
+| **Decisión** | Aceptada. La pide el cliente y no cambia el acuerdo |
+
+### SC-03 · Aceptación por revisión del repositorio (la pide el cliente)
+
+| Campo | Contenido |
+|---|---|
+| **Qué se pide** | El acta (`1-acta.md`, criterio de éxito) decía que en la prueba de aceptación el cliente entregaría datos que no se habían visto. El 11 de diciembre el cliente avisó que no mandará datos: el lunes 14 recibe la liga del repositorio y lo revisa tal como esté |
+| **Impacto en alcance, fecha y costo** | Ninguno. Los requisitos, la fecha (SC-02) y el precio no cambian. 0 h |
+| **Cómo se cubre lo que iba a probar** | La evidencia de que el flujo funciona con datos nuevos ya está en el repositorio: el **ensayo de aceptación** con datos estilo Excel que el flujo nunca había visto (3 dic, cadena completa en 42 s, `datos-prueba/ensayo-aceptacion/`), la **corrida de 120 pedidos** (11 dic, 8 s, `datos-prueba/rendimiento/`), la `Bitacora` en la nube desde el 1 de diciembre y el video. Si el cliente decide probar después, los pasos siguen en `flujo/DESPLIEGUE.md` |
+| **Riesgos** | El riesgo R02 (encabezados distintos en los archivos del cliente) ya no puede ocurrir en la entrega; la v1.0 acepta otros nombres de columna para cuando la purificadora use sus propios archivos |
 | **Decisión** | Aceptada. La pide el cliente y no cambia el acuerdo |
 
 Cualquier otra solicitud de cambio usa el mismo formato.

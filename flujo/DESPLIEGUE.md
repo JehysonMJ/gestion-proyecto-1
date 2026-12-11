@@ -60,6 +60,8 @@ Para repetir la demostración desde cero, ejecuta `reiniciarMovimientos()`: borr
 
 ## Prueba de aceptación con datos del docente
 
+> En la entrega del 14 de diciembre el cliente decidió no hacer esta prueba y revisar el repositorio (SC-03 en `documentos/6-control.md`). Los pasos se quedan para cuando la purificadora cargue sus propios datos.
+
 Sube a `/Entrada` sus catálogos con los mismos nombres (`clientes.csv`, `direcciones.csv`, `colonias_rutas.csv`, `rutas.csv`, `repartidores.csv`, `facturas.csv`, `saldo_envases.csv`) y sus pedidos (`pedidos_*.csv`). Los catálogos se cargan primero y luego los pedidos. Nadie vuelve a tocar nada.
 
 Para la prueba de aceptación, en la hoja `Config` pon `MODO = PRUEBA`, `FECHA_OPERACION = aaaa-mm-dd` y `HORA_OPERACION = 09:00`, y sube todos los archivos juntos a `/Entrada`: un ciclo de 10 minutos recorre la cadena completa (decisiones D4 y D7 en `4-herramientas.md`; ensayo en `datos-prueba/ensayo-aceptacion/`). Al terminar, regresa a `MODO = NORMAL`.
