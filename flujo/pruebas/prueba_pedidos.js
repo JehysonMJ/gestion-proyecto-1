@@ -71,5 +71,16 @@ verifica('CSV de Excel con ";" y BOM se lee igual', excel.length === 1 && excel[
 const coma = L.parsearCSV('id_cliente,direccion,garrafones\nH003,"Casa; atrás",3\n');
 verifica('CSV con "," que trae ";" dentro de un campo sigue usando ","', coma.length === 1 && coma[0].direccion === 'Casa; atrás');
 
+// Sinónimos de columnas (riesgo R02): encabezados como los podría escribir el cliente
+const p1 = L.parsearCSV('No. Pedido;Cliente;Domicilio;Cantidad\nX-1;h001;Casa;3\n')[0];
+verifica('Pedidos con "No. Pedido", "Cliente", "Domicilio" y "Cantidad" se leen como folio, id_cliente, direccion y garrafones',
+  p1.folio === 'X-1' && p1.id_cliente === 'h001' && p1.direccion === 'Casa' && p1.garrafones === '3', JSON.stringify(p1));
+const c1 = L.parsearCSV('Cliente,Garrafones entregados,Vacíos\nT001,10,8\n')[0];
+verifica('Cierre con "Garrafones entregados" y "Vacíos" se lee como entregados y devueltos', c1.id_cliente === 'T001' && c1.entregados === '10' && c1.devueltos === '8', JSON.stringify(c1));
+const g1 = L.parsearCSV('Folio pago,Cliente,Importe,Concepto,Fecha\nPG-9,T002,"1,200.00",Transferencia F-1002,05/12/2026\n')[0];
+verifica('Pagos con "Folio pago", "Importe" y "Concepto" se leen como id_pago, monto y referencia', g1.id_pago === 'PG-9' && g1.monto === '1,200.00' && g1.referencia === 'Transferencia F-1002', JSON.stringify(g1));
+const k1 = L.parsearCSV('id_cliente,nombre,cliente\nH001,Ana,otra cosa\n')[0];
+verifica('Si ya viene el nombre oficial, el sinónimo no lo reemplaza', k1.id_cliente === 'H001' && k1.cliente === 'otra cosa', JSON.stringify(k1));
+
 console.log(`\n${n - fallas}/${n} pruebas pasan`);
 process.exit(fallas ? 1 : 0);

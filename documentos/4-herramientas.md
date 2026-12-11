@@ -70,7 +70,7 @@ Calificación del 1 (malo) al 5 (excelente). El puntaje es Σ(peso × calificaci
 | `ScriptApp` (activadores) | Servicio | Servicio integrado de Apps Script | Crea los 6 disparadores: formulario, cada 10 min, 19:00, 21:00, 07:00 y lunes 08:00 | `cron` en un servidor: necesita una máquina encendida |
 | CSV | Formato de datos | RFC 4180, UTF-8, separado por comas, con encabezado | Entrada de catálogos y lotes de datos del docente | Excel (.xlsx): es binario y no se puede comparar en GitHub |
 | clasp | Herramienta (línea de comandos) | 3.4.1 | Sube el código de `flujo/apps-script` al proyecto en la nube y lo baja para hacer commit | Copiar y pegar en el editor: funciona, pero es fácil que el repositorio y la nube se desincronicen |
-| Node.js | Lenguaje (entorno de ejecución) | 22.23.5 | Corre las pruebas automáticas fuera de Google: `prueba_pedidos.js` (18), `prueba_rutas.js` (29), `prueba_cobranza.js` (35) y `prueba_ensayo.js` (17) | Jest: es una dependencia más que no hace falta para 99 pruebas |
+| Node.js | Lenguaje (entorno de ejecución) | 22.23.5 | Corre las pruebas automáticas fuera de Google: `prueba_pedidos.js` (22), `prueba_rutas.js` (29), `prueba_cobranza.js` (35) y `prueba_ensayo.js` (17) | Jest: es una dependencia más que no hace falta para 103 pruebas |
 | Markdown y Mermaid | Formato de datos | GitHub Flavored Markdown y el Mermaid que muestra GitHub | Documentos y diagramas que se ven directamente en el repositorio | Draw.io: guarda imágenes que no se pueden comparar como texto |
 | Google Workspace Business Starter | Servicio | Plan flexible, 1 usuario | Cuenta de producción con dominio propio y cuota de 1,500 correos al día | Cuenta gratuita de Gmail: se usa para la prueba, pero con solo 100 correos al día |
 

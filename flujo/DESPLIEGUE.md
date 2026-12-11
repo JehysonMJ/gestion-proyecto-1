@@ -56,10 +56,19 @@ Puedes revisarlos en el editor, en el ícono de reloj (**Activadores**).
 5. Sube `flujo/datos-prueba/pedidos_prueba.csv` a `/Entrada`. En 10 minutos o menos: 7 pedidos asignados, 4 excepciones (dirección ambigua, colonia sin ruta, cliente inexistente, cantidad inválida) y 1 duplicado. El archivo se mueve solo a `/Procesados`.
 6. La hoja `Bitacora` muestra cada ejecución con su resumen.
 
-Para repetir la demostración desde cero, ejecuta `reiniciarMovimientos()`.
+Para repetir la demostración desde cero, ejecuta `reiniciarMovimientos()`: borra pedidos, pagos y excepciones, recarga los catálogos de muestra y conserva la `Bitacora` (desde la v1.0).
 
 ## Prueba de aceptación con datos del docente
 
 Sube a `/Entrada` sus catálogos con los mismos nombres (`clientes.csv`, `direcciones.csv`, `colonias_rutas.csv`, `rutas.csv`, `repartidores.csv`, `facturas.csv`, `saldo_envases.csv`) y sus pedidos (`pedidos_*.csv`). Los catálogos se cargan primero y luego los pedidos. Nadie vuelve a tocar nada.
 
 Para la prueba de aceptación, en la hoja `Config` pon `MODO = PRUEBA`, `FECHA_OPERACION = aaaa-mm-dd` y `HORA_OPERACION = 09:00`, y sube todos los archivos juntos a `/Entrada`: un ciclo de 10 minutos recorre la cadena completa (decisiones D4 y D7 en `4-herramientas.md`; ensayo en `datos-prueba/ensayo-aceptacion/`). Al terminar, regresa a `MODO = NORMAL`.
+
+**Lista para el día de la prueba**
+
+1. **Antes de que llegue el docente:** en el editor de Apps Script ejecuta `reiniciarMovimientos()`. Así un folio o un `id_pago` que ya se usó en un ensayo no sale como "Duplicado" con los datos del docente. La `Bitacora` no se borra: es la evidencia de todas las pruebas.
+2. Revisa que `/Entrada` esté vacía.
+3. En `Config`: `MODO = PRUEBA`, `FECHA_OPERACION` = la fecha que diga el docente (o la de sus pedidos), `HORA_OPERACION = 09:00`.
+4. Sube **todos** sus archivos juntos a `/Entrada` y no toques nada. A más tardar en 10 minutos la `Bitacora` muestra la cadena; si trae cierre o pagos, también salen estados de cuenta y reportes.
+5. Si sus columnas tienen otros nombres (`Cliente`, `Cantidad`, `Importe`, `Concepto`…), el flujo los reconoce (lista en `FORMATOS.md`). Si una columna no se reconoce, el lote va a `Excepciones` con el motivo y no se pierde nada.
+6. Al terminar: `MODO = NORMAL` y se llena el acta de aceptación de `documentos/8-cierre.md`.

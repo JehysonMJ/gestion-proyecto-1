@@ -1,7 +1,7 @@
 # Misión 3. Cronograma y costos
 
 **Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
-**Versión:** 1.1 · 4 de diciembre de 2026 · Línea base de tiempo y costo, con la SC-01 aprobada\
+**Versión:** 1.2 · 11 de diciembre de 2026 · Línea base de tiempo y costo, con la SC-01 y la SC-02\
 **Cálculo reproducible:** [`herramientas/pert.py`](../herramientas/pert.py) (Python 3; `python3 herramientas/pert.py`)
 
 ## 1. Estimación de tres puntos (PERT)
@@ -250,10 +250,14 @@ La SC-01 ([`6-control.md`](6-control.md)) no mueve ninguna fecha ni toca la ruta
 | Corrección v0.4 antes de subir a la nube (riesgo R06) | 1.50 | $525.00 | $0.00 | 5.50 h |
 | **SC-01** · envío desde el ciclo de 10 min (RF08 y RF12) | 1.67 | $583.33 | $0.00 | 3.83 h |
 | Corrección v0.8 del modo prueba (ensayo de aceptación, riesgo R01) | 0.50 | $175.00 | $0.00 | 3.33 h |
+| Corrección v0.9: el ensayo dejaba marcado el estado de cuenta del lunes 7 (riesgo R01) | 0.25 | $87.50 | $0.00 | 3.08 h |
+| **SC-02** · el cliente mueve la entrega al lunes 14 dic | 0.00 | $0.00 | $0.00 | 3.08 h |
 
 | Presupuesto | Antes de la SC-01 | Después de la SC-01 |
 |---|---:|---:|
 | Precio al cliente (construcción) | $30,800.00 + IVA | $30,800.00 + IVA (sin cambio) |
 | Operación mensual | $245.96 | $245.96 (sin cambio: usa el mismo ciclo de 10 min) |
 | Fecha de entrega | Lunes 7 dic, 7:00 a.m. | Lunes 7 dic, 7:00 a.m. (sin cambio) |
+
+**SC-02 (movida por el cliente).** El docente no se presentó a la entrega del lunes 7 de diciembre y la movió al **lunes 14 de diciembre de 2026**. La línea base de este cronograma (sección 4) se conserva tal como se planeó; el trabajo ya estaba terminado el 7, así que la semana extra no agrega horas: el flujo sigue corriendo solo en la nube y se revisa la `Bitacora` cada día. Los ajustes de esa semana (flujo v1.0, corrida de 120 pedidos) salen de la reserva que queda.
 

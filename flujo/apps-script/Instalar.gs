@@ -99,11 +99,17 @@ function cargarMuestra_() {
   });
 }
 
-/** Utilidad: borra pedidos, excepciones y bitácora para repetir una demostración. */
+/**
+ * Utilidad para antes de la prueba de aceptación: borra pedidos, pagos y excepciones de las pruebas anteriores
+ * (para que un folio ya usado no salga como "Duplicado") y vuelve a cargar los catálogos de muestra.
+ * La Bitácora NO se borra: es la evidencia de las pruebas. Se deja una línea que marca el reinicio.
+ */
 function reiniciarMovimientos() {
-  [HOJAS.PEDIDOS, HOJAS.EXCEPCIONES, HOJAS.BITACORA, HOJAS.PAGOS].forEach(function (def) {
+  [HOJAS.PEDIDOS, HOJAS.EXCEPCIONES, HOJAS.PAGOS].forEach(function (def) {
     var sh = hoja_(def);
     if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, def.enc.length).clearContent();
   });
   cargarMuestra_();
+  PropertiesService.getScriptProperties().deleteProperty('ULTIMO_ESTADO_CUENTA');
+  bitacora_('Instalación', 'Reinicio', 'Se borraron Pedidos, Pagos y Excepciones y se recargaron los catálogos de muestra (la Bitácora se conserva)');
 }

@@ -1,7 +1,7 @@
 # Misión 5. Riesgos
 
 **Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
-**Versión:** 1.0 · 2 de diciembre de 2026 · Responsable de riesgos: Jehyson Martinez Jimenez
+**Versión:** 1.1 · 11 de diciembre de 2026 · Responsable de riesgos: Jehyson Martinez Jimenez
 
 ## 1. Registro de riesgos
 
@@ -59,16 +59,17 @@ quadrantChart
 | 1 dic 2026 | R06 | En la revisión del código antes de subirlo a la nube se encontró que `18:30` en la hoja `Config` se leería como `1899-12-30`, y que el manifiesto no tenía el permiso para conocer el correo de la cuenta | Corrección v0.4 antes de la primera instalación (columna como texto, zona horaria de la hoja, permiso `userinfo.email`) y 2 pruebas automáticas nuevas | 1.5 |
 | 2 dic 2026 | R01 | Al planear el Proceso 2 se vio que, con solo horarios fijos, la prueba de las 7:00 a.m. no podía recorrer la cadena | Decisión D7 (encadenar por llegada de datos) incorporada al Proceso 2 | Incluido en 4.1–4.2 |
 | 3 dic 2026 | R01 (variante no prevista) | En el **ensayo de la prueba de aceptación** (22:00, `FECHA_OPERACION = 2026-12-07`), el modo prueba simulaba la fecha pero usaba la **hora real**. Como las 22:00 son después del corte de las 18:30, los 6 pedidos quedaron para el día 9 en vez del 8: no salieron rutas y el cierre del día 8 rechazó sus 7 filas. Catálogos, pedidos, pagos, crédito, estados de cuenta y reportes sí funcionaron | Flujo v0.8: en modo prueba también se simula la hora (`HORA_OPERACION`, 09:00 por defecto). Se quitaron los 6 pedidos y 3 pagos del ensayo fallido (la evidencia queda en `Bitacora` y `Excepciones`) y se repitió el ensayo | 0.5 |
+| 7 dic 2026 | R01 (efecto no previsto del ensayo) | El ensayo guardó "estados de cuenta enviados el 2026-12-07" con su fecha **simulada**; el lunes 7 real el ciclo creyó que ya habían salido y no envió ninguno (`Bitacora`, 7 dic 08:40) | Flujo v0.9: el modo prueba ya no guarda esa marca. Se confirma el lunes 14 a las 08:00 | 0.25 |
 
 ## 4. Riesgo activado por el docente
 
-Al 4 de diciembre de 2026, el docente **no ha activado** ningún riesgo de este registro. Si lo activa antes de la entrega, se registra en esta tabla.
+Al 11 de diciembre de 2026, el docente **no ha activado** ningún riesgo de este registro. Lo que sí hizo fue mover la entrega del lunes 7 al lunes 14 de diciembre; no es un riesgo del registro (no daña el proyecto, da una semana más) y se trató como solicitud de cambio SC-02 en [`6-control.md`](6-control.md). Si el docente activa un riesgo en la prueba de aceptación, se registra en esta tabla ese mismo día.
 
 | Fecha y hora | Riesgo activado | Qué pasó | Respuesta aplicada | Resultado | Costo en horas |
 |---|---|---|---|---|---:|
-| — | Ninguno al 4 dic 2026 | — | — | — | 0 |
+| — | Ninguno al 11 dic 2026 | — | — | — | 0 |
 
-Mientras tanto, **tres riesgos del registro sí ocurrieron por sí solos** y se respondieron con el plan que ya tenían (sección 3):
+Mientras tanto, **tres riesgos del registro sí ocurrieron por sí solos** (R01 dos veces) y se respondieron con el plan que ya tenían (sección 3):
 
 | Riesgo | Qué pasó | Respuesta | Resultado | Horas |
 |---|---|---|---|---:|

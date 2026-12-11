@@ -46,8 +46,9 @@ function cicloEntradas() {
   var cierres = procesarCierres_();
   var pagos = procesarPagos_();
   if (cierres || pagos) actualizarCredito_(pagos ? 'pagos' : 'cierre');
-  // En modo prueba la cadena termina en cuanto llegan los pagos: estados de cuenta y reportes sin esperar al lunes ni a las 07:00.
-  if (prueba && pagos) { estadosDeCuenta_(true); enviarReportes_(); }
+  // En modo prueba la cadena termina en cuanto llega un cierre o un lote de pagos: estados de cuenta y reportes
+  // sin esperar al lunes ni a las 07:00 (así se ven aunque el cliente no mande archivo de pagos).
+  if (prueba && (cierres || pagos)) { estadosDeCuenta_(true); enviarReportes_(); }
   // SC-01: el lunes desde las 08:00 el ciclo envía los estados de cuenta una vez (08:00–08:10).
   else if (!prueba && tocaEstadosDeCuenta(t.hoy, t.hora, PropertiesService.getScriptProperties().getProperty('ULTIMO_ESTADO_CUENTA'))) estadosDeCuenta_(false);
 }

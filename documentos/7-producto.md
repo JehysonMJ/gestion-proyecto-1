@@ -1,7 +1,7 @@
 # Misión 7. Producto
 
 **Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
-**Versión:** 1.0 · 8 de diciembre de 2026 · Flujo v0.9\
+**Versión:** 1.1 · 11 de diciembre de 2026 · Flujo v1.0\
 **Evidencia:** carpeta [`/flujo`](../flujo/) y [video de 3 minutos](https://drive.google.com/file/d/1g_sYkfxUSaaIWnk1rQK-V19WnbRA8SkR/view?usp=sharing)
 
 ## 1. El flujo antes de construir
@@ -46,6 +46,7 @@ Se construyó en **Google Apps Script** (runtime V8) con Google Sheets, Gmail, F
 | 0.7 | 3 dic | SC-01 aprobada: rutas y estados de cuenta enviados desde el ciclo de 10 min |
 | 0.8 | 3 dic | El modo prueba también simula la hora (lo encontró el ensayo de aceptación) |
 | 0.9 | 8 dic | El modo prueba ya no marca los estados de cuenta del lunes como enviados |
+| 1.0 | 11 dic | Acepta otros nombres de columna, el reinicio conserva la `Bitacora` y el modo prueba envía reportes tras el cierre |
 
 Cómo instalarlo en otra cuenta: [`flujo/DESPLIEGUE.md`](../flujo/DESPLIEGUE.md). Formato de cada entrada: [`flujo/FORMATOS.md`](../flujo/FORMATOS.md).
 
@@ -65,7 +66,7 @@ Se probó **en la nube** con los datos del caso, incluidos los que traen errores
 | `pagos_2026-12-03.csv` (11 pagos) | 3 que cuadran y 8 que no | 3 dic 08:09: 3 aplicados por $5,900; 8 excepciones; T001 reactivada |
 | Ensayo de aceptación (datos nuevos estilo Excel) | Cadena completa en modo prueba | 3 dic 22:19: **42 segundos** de catálogos a reportes, sin tocar nada |
 
-Además, 99 pruebas automáticas corren fuera de Google ([`flujo/pruebas/`](../flujo/pruebas/)) y pasan todas.
+Además, 103 pruebas automáticas corren fuera de Google ([`flujo/pruebas/`](../flujo/pruebas/)) y pasan todas.
 
 ## 4. Video
 

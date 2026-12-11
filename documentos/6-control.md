@@ -1,7 +1,7 @@
 # Misión 6. Control y cambios
 
 **Proyecto:** gestion-proyecto-1 · Purificadora Agua Clara del Norte\
-**Versión:** 1.0 · 2 de diciembre de 2026
+**Versión:** 1.1 · 11 de diciembre de 2026 (SC-02)
 
 ## 1. Tablero
 
@@ -134,7 +134,8 @@ Ningún cambio del cliente se acepta ni se rechaza sin una solicitud de cambio p
 
 | ID | Fecha | Lo pidió | Qué se pide | Decisión del cliente | Horas | Costo para el cliente |
 |---|---|---|---|---|---:|---:|
-| SC-01 | 3 dic 2026 | La consultora, a partir del riesgo R07 | Asegurar las horas de envío que firmó el cliente: rutas entre 19:00 y 19:10 (RF08) y estado de cuenta del lunes entre 08:00 y 08:15 (RF12) | **Aprobada** (alternativa C) en la Revisión 2, 3 dic 2026 | 1.67 (reserva) | $0.00 |
+| SC-01 | 3 dic 2026 | La consultora, a partir del riesgo R07 | Asegurar las horas de envío que firmó el cliente: rutas entre 19:00 y 19:10 (RF08) y estado de cuenta del lunes entre 08:00 y 08:15 (RF12) | **Aprobada** (alternativa C) en la Revisión 2, adelantada por el cliente al jueves 3 dic 2026 | 1.67 (reserva) | $0.00 |
+| SC-02 | 8 dic 2026 | El cliente (docente) | Mover la entrega y aceptación del lunes 7 al **lunes 14 de diciembre de 2026** | **Aceptada** por la consultora (no cambia alcance ni precio) | 0.00 | $0.00 |
 
 En la Revisión 2 el cliente no pidió cambios. La solicitud SC-01 la origina la consultora: al construir el Proceso 2 se encontró que la plataforma no garantiza un criterio de aceptación firmado (riesgo R07), y cambiar cómo se cumple ese criterio requiere la aprobación del cliente (cláusula octava del contrato). El flujo no se tocó hasta tener su decisión: el cliente la aprobó en la Revisión 2 y se implementó en la versión 0.7 del flujo (`flujo/versiones.md`).
 
@@ -147,13 +148,25 @@ En la Revisión 2 el cliente no pidió cambios. La solicitud SC-01 la origina la
 | **Impacto en alcance** | Ningún requisito nuevo. Cambia **cómo** se cumplen el RF08 (paquete 4.1) y el RF12 (paquete 5.3). Con la alternativa A cambiaría el texto de sus criterios de aceptación en `2-alcance.md` |
 | **Impacto en horas** | Alternativa C (la recomendada): O = 1 h, M = 1.5 h, P = 3 h → **E = 1.67 h** (rutas 1 h, estado de cuenta 0.5 h, pruebas). No toca la ruta crítica: 4.1 ya está terminado y 5.3 no bloquea a otro paquete |
 | **Impacto en fecha** | Ninguno. La entrega sigue el lunes 7 de diciembre a las 7:00 a.m. Cabe en la reserva de 7 h (`3-cronograma.md`) |
-| **Impacto en costo de construcción** | 1.67 h × $350 = **$583.33**, que salen de la reserva de contingencia (quedan 5.33 h). **El cliente paga $0**, porque el precio es fijo y los criterios del RF08 y del RF12 ya eran parte de lo cotizado |
+| **Impacto en costo de construcción** | 1.67 h × $350 = **$583.33**, que salen de la reserva de contingencia (quedaban 5.50 h; quedan 3.83 h). **El cliente paga $0**, porque el precio es fijo y los criterios del RF08 y del RF12 ya eran parte de lo cotizado |
 | **Impacto en costo de operación** | **$0.** No agrega disparadores: usa el ciclo de 10 minutos que ya existe. Agrega una lectura de la hoja `Pedidos` en los ciclos entre las 19:00 y las 19:10, y una consulta de la fecha del último estado de cuenta en los ciclos del lunes (≈ 2 s al día de los 90 min de cuota diaria de disparadores). Sigue en $245.96 al mes |
 | **Riesgos** | R07 baja de P 4 × I 3 = **12** a P 1 × I 3 = **3**. Riesgo nuevo: que se envíe dos veces (por el ciclo y por el disparador de respaldo). Las rutas ya están cubiertas: solo se envían pedidos en estado `ASIGNADO`, y al enviarse pasan a `EN_RUTA`. Para el estado de cuenta se guarda la fecha del último envío y no se repite en la misma semana |
 | **Conflicto entre interesados** | No toca lo acordado en el acta. Favorece al jefe de reparto (ruta a tiempo) y a la contadora (las tiendas reciben su estado de cuenta temprano el lunes). El dueño no se ve afectado |
 | **Alternativas** | **A) Relajar los criterios** (rutas entre 18:45 y 19:15, estado de cuenta entre 8:00 y 9:00): 0 h; el cliente acepta criterios más débiles. **B) Adelantar los disparadores** (18:50 y 07:50): 0.25 h; los correos pueden llegar antes de la hora pedida. **C) Enviar desde el ciclo de 10 minutos:** a partir de las 19:00 el primer ciclo que encuentre pedidos `ASIGNADO` para mañana envía las rutas (19:00–19:10), y el lunes a partir de las 08:00 el primer ciclo envía los estados de cuenta si no se han enviado esa semana (08:00–08:10); 1.67 h. **D) No hacer nada:** 0 h; el RF08 o el RF12 pueden fallar cualquier día, incluida la prueba de aceptación |
 | **Recomendación** | **C.** Cumple el criterio original sin pedirle al cliente que acepte menos, cuesta $0 al cliente y a la operación, y elimina un riesgo de la prueba de aceptación. Los disparadores de las 19:00 y del lunes a las 08:00 se conservan como respaldo |
-| **Decisión del cliente** | **Aprobada, alternativa C**, por el docente en su papel de cliente, en la Revisión 2 (jueves 3 de diciembre de 2026) |
+| **Decisión del cliente** | **Aprobada, alternativa C**, por el docente en su papel de cliente, en la Revisión 2, que el propio cliente adelantó del viernes 4 al **jueves 3 de diciembre de 2026** |
 | **Qué se actualizó** | Flujo v0.7: `cicloEntradas` envía las rutas desde las 19:00 y los estados de cuenta el lunes desde las 08:00, una vez; los disparadores de las 19:00 y del lunes quedan de respaldo y no repiten el envío. 2 pruebas nuevas (82 en total). `5-riesgos.md` (R07 baja a 3) |
+
+### SC-02 · Nueva fecha de entrega (la pide el cliente)
+
+| Campo | Contenido |
+|---|---|
+| **Qué se pide** | El cliente no se presentó a la entrega del lunes 7 de diciembre a las 7:00 a.m. y la movió primero al martes 8 y después al **lunes 14 de diciembre de 2026** |
+| **Impacto en alcance** | Ninguno. Los 13 requisitos funcionales y 4 no funcionales son los mismos |
+| **Impacto en fecha** | La entrega y aceptación pasa al lunes 14. La cláusula tercera del contrato (plazo) y el último pago (30 % a la entrega) se recorren a esa fecha. La línea base del cronograma no se reescribe |
+| **Impacto en costo** | $0 para el cliente. La consultora no agrega horas de construcción: el flujo ya estaba terminado. Los ajustes de la semana extra (v1.0: sinónimos de columnas, reinicio que conserva la `Bitacora`, reportes después del cierre en modo prueba; corrida de 120 pedidos) salen de la reserva de 3.08 h |
+| **Impacto en operación** | El flujo corre una semana más en la nube en modo normal: $0 (cuotas gratuitas). La `Bitacora` muestra reportes diarios a las 7:38 y rutas y cierres sin pedidos del 7 al 11 de diciembre |
+| **Riesgos** | A favor: el lunes 14 a las 08:00 se confirma en la nube la corrección v0.9 del estado de cuenta (P12). En contra: datos de pruebas viejas en las hojas; se limpian antes de la prueba con `reiniciarMovimientos()` (v1.0) |
+| **Decisión** | Aceptada. La pide el cliente y no cambia el acuerdo |
 
 Cualquier otra solicitud de cambio usa el mismo formato.

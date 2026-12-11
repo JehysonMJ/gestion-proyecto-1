@@ -7,6 +7,21 @@ Todo lo que entra al flujo llega por **tres caminos**: el formulario, un correo 
 - Separador `,` o `;`. Se aceptan los dos, y también los archivos guardados con "CSV UTF-8" o con "CSV (delimitado por comas)" de Excel en Windows.
 - Fechas en formato `aaaa-mm-dd`.
 - Las columnas que no están en esta lista se ignoran (por ejemplo, `observacion_del_caso`).
+- **Otros nombres de columna que también se aceptan** (v1.0), por si el archivo viene de otro sistema. Solo se usan si el archivo no trae ya el nombre oficial:
+
+| Nombre oficial | También se acepta |
+|---|---|
+| `id_cliente` | Cliente, Clave cliente, Cve cliente, No. cliente, Núm. cliente, Número cliente, Código cliente |
+| `garrafones` | Cantidad, Garrafones pedidos, Núm. garrafones, Piezas, Unidades |
+| `direccion` | Domicilio, Sucursal, Dirección de entrega, Alias dirección (y `id_direccion`) |
+| `folio` | Folio pedido, No. pedido, Núm. pedido, Número pedido |
+| `entregados` | Garrafones entregados, Entregado, Llenos |
+| `devueltos` | Garrafones devueltos, Devuelto, Vacíos, Envases devueltos |
+| `id_pago` | Folio pago, No. pago, Núm. pago, Número pago |
+| `monto` | Importe, Monto pagado, Cantidad pagada, Total pagado |
+| `referencia` | Concepto, Descripción, Referencia bancaria |
+| `fecha_vencimiento` | Vencimiento, Vence, Fecha de vencimiento |
+| `prestados` | Garrafones prestados, Envases prestados, En comodato |
 - Ejemplos completos en [`datos-prueba/`](datos-prueba/).
 
 ## 1. Catálogos (reemplazan su hoja completa)
@@ -71,4 +86,4 @@ Después de cada lote de pagos (y de cada cierre, y a las 07:00) se revisa el cr
 
 En la hoja `Config`: `MODO = PRUEBA`, `FECHA_OPERACION = aaaa-mm-dd` y, si se quiere, `HORA_OPERACION = HH:mm` (09:00 si se deja vacía). El flujo usa esa fecha y esa hora como "ahora", sin importar a qué hora real se haga la prueba, las rutas salen en cuanto se registran los pedidos y la `Bitacora` marca cada ejecución con `[PRUEBA fecha]`. Al terminar, se regresa a `MODO = NORMAL`.
 
-**Para recorrer la cadena completa en una sola pasada**, se suben juntos a `/Entrada` los catálogos, `pedidos*.csv`, `cierre_<fecha de entrega>.csv` y `pagos*.csv`. El ciclo los procesa en ese orden: catálogos → pedidos → rutas → cierre → pagos → crédito → estados de cuenta y reportes.
+**Para recorrer la cadena completa en una sola pasada**, se suben juntos a `/Entrada` los catálogos, `pedidos*.csv`, `cierre_<fecha de entrega>.csv` y `pagos*.csv`. El ciclo los procesa en ese orden: catálogos → pedidos → rutas → cierre → pagos → crédito → estados de cuenta y reportes. Desde la v1.0, en modo prueba los estados de cuenta y los reportes salen en cuanto llega un cierre **o** un lote de pagos.

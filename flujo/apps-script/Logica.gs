@@ -95,7 +95,15 @@ function parsearCSV(texto) {
   fila.push(campo);
   if (fila.some(function (x) { return x.trim() !== ''; })) filas.push(fila);
   if (!filas.length) return [];
-  var enc = filas[0].map(function (h) { return normalizarTexto(h).replace(/ /g, '_'); });
+  var enc = filas[0].map(function (h) { return normalizarTexto(h).replace(/ /g, '_').replace(/[.#°º]/g, '').replace(/_+/g, '_').replace(/^_|_$/g, ''); });
+  // Sinónimos de columnas (riesgo R02): solo se usan si el archivo no trae ya el nombre oficial.
+  Object.keys(ALIAS_COLUMNAS).forEach(function (oficial) {
+    if (enc.indexOf(oficial) >= 0) return;
+    for (var a = 0; a < ALIAS_COLUMNAS[oficial].length; a++) {
+      var k = enc.indexOf(ALIAS_COLUMNAS[oficial][a]);
+      if (k >= 0) { enc[k] = oficial; break; }
+    }
+  });
   return filas.slice(1).map(function (f) {
     var o = {};
     enc.forEach(function (h, k) { o[h] = (f[k] || '').trim(); });
@@ -124,6 +132,25 @@ function elegirDireccion(direccionesCliente, indicada) {
   if (princ.length === 1) return { direccion: princ[0], nota: 'Sin dirección indicada: se usó la principal' };
   return { error: 'El cliente tiene varias direcciones y no indicó cuál' };
 }
+
+/**
+ * Otros nombres con los que el cliente podría llamar a una columna (ya normalizados: minúsculas, sin acentos,
+ * espacios como "_"). No se incluyen nombres ambiguos: "cantidad" sí es garrafones en pedidos, pero no se usa
+ * para el monto de un pago; "saldo" no se usa para los garrafones prestados.
+ */
+var ALIAS_COLUMNAS = {
+  id_cliente: ['cliente', 'clave_cliente', 'cve_cliente', 'no_cliente', 'num_cliente', 'numero_cliente', 'codigo_cliente', 'id_del_cliente'],
+  garrafones: ['cantidad', 'garrafones_pedidos', 'num_garrafones', 'no_garrafones', 'piezas', 'unidades'],
+  direccion: ['domicilio', 'sucursal', 'direccion_de_entrega', 'alias_direccion'],
+  folio: ['folio_pedido', 'no_pedido', 'num_pedido', 'numero_pedido'],
+  entregados: ['garrafones_entregados', 'entregado', 'llenos', 'llenos_entregados'],
+  devueltos: ['garrafones_devueltos', 'devuelto', 'vacios', 'envases_devueltos', 'vacios_devueltos'],
+  id_pago: ['folio_pago', 'no_pago', 'num_pago', 'numero_pago', 'pago_id'],
+  monto: ['importe', 'monto_pagado', 'cantidad_pagada', 'total_pagado'],
+  referencia: ['concepto', 'descripcion', 'referencia_bancaria'],
+  fecha_vencimiento: ['vencimiento', 'vence', 'fecha_de_vencimiento'],
+  prestados: ['garrafones_prestados', 'envases_prestados', 'en_comodato']
+};
 
 /**
  * Fecha a 'aaaa-mm-dd'. Acepta 'aaaa-mm-dd' (con o sin hora) y 'dd/mm/aaaa' o 'dd-mm-aaaa',
@@ -238,6 +265,6 @@ if (typeof module !== 'undefined') {
     interpretarCorreoPedido: interpretarCorreoPedido, parsearCSV: parsearCSV,
     elegirDireccion: elegirDireccion, evaluarCredito: evaluarCredito,
     decidirFormaPago: decidirFormaPago, procesarPedido: procesarPedido,
-    generarIdPedido: generarIdPedido, normalizarFecha: normalizarFecha
+    generarIdPedido: generarIdPedido, normalizarFecha: normalizarFecha, ALIAS_COLUMNAS: ALIAS_COLUMNAS
   };
 }
